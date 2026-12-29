@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('build','rebuild','flash')][string]$Action = 'build',
+    [ValidateSet('build','rebuild','flash','debug')][string]$Action = 'build',
     [string]$UV4 = 'C:\Users\angcyo\AppData\Local\Keil_v5\UV4\UV4.exe',
     [string]$Project = '',   # empty: first *.uvprojx in the workspace
     [string]$Target = ''     # empty: last used target
@@ -11,6 +11,17 @@ if (-not $Project) {
 if (-not $Project) { Write-Host 'error: no .uvprojx found'; exit 1 }
 $Project = (Resolve-Path $Project).Path
 if (-not (Test-Path $UV4)) { Write-Host "error: UV4 not found: $UV4"; exit 1 }
+
+# debug: incremental build first, then open uVision in debug mode (GUI stays open)
+if ($Action -eq 'debug') {
+    & $PSCommandPath -Action build -UV4 $UV4 -Project $Project -Target $Target
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+    $line = "-d `"$Project`""
+    if ($Target) { $line += " -t `"$Target`"" }
+    Write-Host "UV4 $line"
+    Start-Process $UV4 -ArgumentList $line
+    exit 0
+}
 
 $dir  = Split-Path $Project -Parent
 $log  = Join-Path $PSScriptRoot "$Action.log"

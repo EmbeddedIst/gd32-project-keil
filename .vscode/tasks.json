@@ -88,9 +88,43 @@
     },
     {
       "label": "Keil: 编译并烧录",
-      "dependsOn": ["Keil: 增量编译", "Keil: 烧录"],
+      "dependsOn": [
+        "Keil: 增量编译",
+        "Keil: 烧录"
+      ],
       "dependsOrder": "sequence",
       "problemMatcher": []
+    },
+    {
+      "label": "Keil: 调试",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\.vscode\\keil.ps1",
+        "-Action",
+        "debug"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "keil",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.+?)\\((\\d+)\\):\\s+(error|warning):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "message": 4
+        }
+      },
+      "group": "build"
     }
   ]
 }
