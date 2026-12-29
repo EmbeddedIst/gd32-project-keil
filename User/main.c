@@ -8,19 +8,19 @@
   ******************************************************************************
   * @attention
   *
-  * 实验平台：野火 GDH759IMK6-GD32开发板 
+  * 实验平台：野火 GDH759IMK6-GD32开发板
   * 论坛      ：http://www.firebbs.cn
   * 官网      ：https://embedfire.com/
   * 淘宝      ：https://yehuosm.tmall.com/
   *
   ******************************************************************************
-  */ 
+  */
 
 #include "gd32h7xx.h"
 #include "led/bsp_gpio_led.h"
 #include <stdio.h>
 
-void Soft_Delay(__IO uint32_t nCount); 
+void Soft_Delay(__IO uint32_t nCount);
 
 /**
   * @brief  主函数
@@ -28,32 +28,32 @@ void Soft_Delay(__IO uint32_t nCount);
   * @retval 无
   */
 int main(void)
-{    
+{
 
     /* 初始化LED */
     LED_GPIO_Config();
-        
-    while(1) 
-    {        
+
+    while(1)
+    {
         /* 点亮LED1,关闭LED2, LED3*/
         LED_1(0);
         LED_2(1);
         LED_3(1);
         Soft_Delay(0X8E1A300);
-        
+
          /* 点亮LED1,LED2,关闭LED3 */
         LED_1(0);
         LED_2(0);
         LED_3(1);
         Soft_Delay(0X8E1A300);
 
-        
+
          /* 点亮LED1,LED2,LED3 */
         LED_1(0);
         LED_2(0);
         LED_3(0);
         Soft_Delay(0X8E1A300);
-        
+
          /* 关闭LED1,LED2,LED1_GPIO_PORTLED3 */
         LED_1(1);
         LED_2(1);
@@ -64,7 +64,7 @@ int main(void)
 
 /**
   * @brief  简单的延时函数
-  * @param  nCount：传入的计数值  
+  * @param  nCount：传入的计数值
   * @note   软件延时函数，使用不同的系统时钟，延时不一样（系统时钟300m时钟下，单位：1/300000000 s），由于函数调用等会损耗时间，只能粗略使用
   * @retval 无
   */
