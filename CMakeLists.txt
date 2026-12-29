@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 4.4)
+
+# 必须在 project() 之前
+#set(CMAKE_SYSTEM_NAME Generic)
+#set(CMAKE_SYSTEM_PROCESSOR cortex-m7)
+set(CMAKE_C_COMPILER "C:/Users/angcyo/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe")
+#set(CMAKE_C_COMPILER_TARGET arm-arm-none-eabi)
+set(CMAKE_C_FLAGS_INIT "--target=arm-arm-none-eabi -mcpu=cortex-m7")
+#set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+project(gd32_gpio_led C)
+set(CMAKE_C_STANDARD 11)
+
+file(GLOB_RECURSE SRCS CONFIGURE_DEPENDS
+        User/*.c
+        Firmware/GD32H7xx_standard_peripheral/Source/*.c
+)
+
+# OBJECT 库：先保证代码分析，不做链接
+add_library(gd32_code OBJECT ${SRCS})
+
+target_include_directories(gd32_code PRIVATE
+        Firmware/CMSIS
+        Firmware/CMSIS/GD/GD32H7xx/Include
+        Firmware/GD32H7xx_standard_peripheral/Include
+        Project
+        Project/RTE
+        Project/RTE/_gpio_led
+        User
+        User/led
+        User/systick
+        User/usart
+)
+
+# 按 Keil 工程的 Define 栏修改
+target_compile_definitions(gd32_code PRIVATE
+        GD32H7XX
+        USE_STDPERIPH_DRIVER
+)
