@@ -41,16 +41,16 @@ OF SUCH DAMAGE.
 volatile static uint32_t delay;
 
 /*!
-    \brief      systick³õÊ¼»¯ÅäÖÃ
+    \brief      systickåˆå§‹åŒ–é…ç½®
     \param[in]  none
     \param[out] none
     \retval     none
 */
 void Systick_Int(void)
 {
-    /* SystemCoreClock / 1000    1msÖĞ¶ÏÒ»´Î
-	 * SystemCoreClock / 100000	 10usÖĞ¶ÏÒ»´Î
-	 * SystemCoreClock / 1000000 1usÖĞ¶ÏÒ»´Î
+    /* SystemCoreClock / 1000    1msä¸­æ–­ä¸€æ¬¡
+	 * SystemCoreClock / 100000	 10usä¸­æ–­ä¸€æ¬¡
+	 * SystemCoreClock / 1000000 1usä¸­æ–­ä¸€æ¬¡
 	 */
     /* setup systick timer for 1000Hz interrupts */
     if (SysTick_Config(SystemCoreClock / 1000000)){
@@ -63,8 +63,8 @@ void Systick_Int(void)
 }
 
 /*!
-    \brief      1s¼¶ÑÓÊ±³ÌĞò
-    \param[in]  count: ¼ÆÊı×ÜÊ±³¤£¬µ¥Î»Ãë
+    \brief      1sçº§å»¶æ—¶ç¨‹åº
+    \param[in]  count: è®¡æ•°æ€»æ—¶é•¿ï¼Œå•ä½ç§’
     \param[out] none
     \retval     none
 */
@@ -74,8 +74,8 @@ void Delay_S(uint32_t count)
 }
 
 /*!
-    \brief      1ms¼¶ÑÓÊ±³ÌĞò
-    \param[in]  count: ¼ÆÊı×ÜÊ±³¤£¬µ¥Î»ºÁÃë
+    \brief      1msçº§å»¶æ—¶ç¨‹åº
+    \param[in]  count: è®¡æ•°æ€»æ—¶é•¿ï¼Œå•ä½æ¯«ç§’
     \param[out] none
     \retval     none
 */
@@ -83,18 +83,18 @@ void Delay_Ms(uint32_t count)
 {
     delay = count;
     if (SysTick_Config(SystemCoreClock / 1000)){
-        /* ÅäÖÃ´íÎó */
+        /* é…ç½®é”™è¯¯ */
         while (1);
     }
-    /* ÅäÖÃ systick ÖĞ¶ÏÓÅÏÈ¼¶ */
+    /* é…ç½® systick ä¸­æ–­ä¼˜å…ˆçº§ */
     NVIC_SetPriority(SysTick_IRQn, 0x00U);
     while(0U != delay){
     }
 }
 
 /*!
-    \brief      us¼¶ÑÓÊ±³ÌĞò
-    \param[in]  count: ¼ÆÊı×ÜÊ±³¤£¬µ¥Î»Î¢Ãë
+    \brief      usçº§å»¶æ—¶ç¨‹åº
+    \param[in]  count: è®¡æ•°æ€»æ—¶é•¿ï¼Œå•ä½å¾®ç§’
     \param[out] none
     \retval     none
 */
@@ -103,16 +103,16 @@ void Delay_Us(uint32_t count)
     delay = count;
     if (SysTick_Config(SystemCoreClock / 1000000))
     {
-        /* ÅäÖÃ´íÎó */
+        /* é…ç½®é”™è¯¯ */
         while (1);
     }
-    /* ÅäÖÃ systick ÖĞ¶ÏÓÅÏÈ¼¶ */
+    /* é…ç½® systick ä¸­æ–­ä¼˜å…ˆçº§ */
     NVIC_SetPriority(SysTick_IRQn, 0x00U);
     while(0U != delay);
 }
 
 /*!
-    \brief      ¼ÆÊıµİ¼õº¯Êı
+    \brief      è®¡æ•°é€’å‡å‡½æ•°
     \param[in]  none
     \param[out] none
     \retval     none
@@ -125,15 +125,15 @@ void Delay_Decrement(void)
     }
 }
 
-// couter ¼õ1µÄÊ±¼ä µÈÓÚ 1/systick_clk
-// µ±counter ´Ó reload µÄÖµ¼õĞ¡µ½0µÄÊ±ºò£¬ÎªÒ»¸öÑ­»·£¬Èç¹û¿ªÆôÁËÖĞ¶ÏÔòÖ´ĞĞÖĞ¶Ï·şÎñ³ÌĞò£¬
-// Í¬Ê± CTRL µÄ countflag Î»»áÖÃ1
-// ÕâÒ»¸öÑ­»·µÄÊ±¼äÎª reload * (1/systick_clk)
+// couter å‡1çš„æ—¶é—´ ç­‰äº 1/systick_clk
+// å½“counter ä» reload çš„å€¼å‡å°åˆ°0çš„æ—¶å€™ï¼Œä¸ºä¸€ä¸ªå¾ªç¯ï¼Œå¦‚æœå¼€å¯äº†ä¸­æ–­åˆ™æ‰§è¡Œä¸­æ–­æœåŠ¡ç¨‹åºï¼Œ
+// åŒæ—¶ CTRL çš„ countflag ä½ä¼šç½®1
+// è¿™ä¸€ä¸ªå¾ªç¯çš„æ—¶é—´ä¸º reload * (1/systick_clk)
 /**
-  * @brief  usÑÓÊ±³ÌĞò
-  * @param  us£º¼ÆÊı×ÜÊ±³¤£¬µ¥Î»Î¢Ãë
-  *	@note   Ê¹ÓÃÈí¼ş²éÑ¯µÄ·½Ê½ÊµÏÖ £¨ÖĞ¶ÏÊ±¼ä1uÃë¼¶/10uÃë¼¶£©
-  * @retval  ÎŞ
+  * @brief  uså»¶æ—¶ç¨‹åº
+  * @param  usï¼šè®¡æ•°æ€»æ—¶é•¿ï¼Œå•ä½å¾®ç§’
+  *	@note   ä½¿ç”¨è½¯ä»¶æŸ¥è¯¢çš„æ–¹å¼å®ç° ï¼ˆä¸­æ–­æ—¶é—´1uç§’çº§/10uç§’çº§ï¼‰
+  * @retval  æ— 
   */
 void SysTick_Delay_Us(__IO uint32_t us)
 {
@@ -147,10 +147,10 @@ void SysTick_Delay_Us(__IO uint32_t us)
         SysTick_Config(SystemCoreClock/100000);
         for(i=0;i<temp_10us;i++)
         {
-            // µ±¼ÆÊıÆ÷µÄÖµ¼õĞ¡µ½0µÄÊ±ºò£¬CRTL¼Ä´æÆ÷µÄÎ»16»áÖÃ1	
+            // å½“è®¡æ•°å™¨çš„å€¼å‡å°åˆ°0çš„æ—¶å€™ï¼ŒCRTLå¯„å­˜å™¨çš„ä½16ä¼šç½®1	
             while( !((SysTick->CTRL)&(1<<16)) );
         }
-        // ¹Ø±ÕSysTick¶¨Ê±Æ÷
+        // å…³é—­SysTickå®šæ—¶å™¨
         SysTick->CTRL &=~SysTick_CTRL_ENABLE_Msk;
     }
     if(temp_us)
@@ -158,18 +158,18 @@ void SysTick_Delay_Us(__IO uint32_t us)
         SysTick_Config(SystemCoreClock/1000000);
         for(i=0;i<temp_us;i++)
         {
-            // µ±¼ÆÊıÆ÷µÄÖµ¼õĞ¡µ½0µÄÊ±ºò£¬CRTL¼Ä´æÆ÷µÄÎ»16»áÖÃ1	
+            // å½“è®¡æ•°å™¨çš„å€¼å‡å°åˆ°0çš„æ—¶å€™ï¼ŒCRTLå¯„å­˜å™¨çš„ä½16ä¼šç½®1	
             while( !((SysTick->CTRL)&(1<<16)) );
         }
-        // ¹Ø±ÕSysTick¶¨Ê±Æ÷
+        // å…³é—­SysTickå®šæ—¶å™¨
         SysTick->CTRL &=~SysTick_CTRL_ENABLE_Msk;
     } 
 }
 /**
-  * @brief  msÑÓÊ±³ÌĞò
-  * @param  ms:¼ÆÊı×ÜÊ±³¤£¬µ¥Î»ºÁÃë
-  *	@note   Ê¹ÓÃÈí¼ş²éÑ¯µÄ·½Ê½ÊµÏÖ £¨ÖĞ¶ÏÊ±¼äºÁÃë¼¶£©
-  * @retval  ÎŞ
+  * @brief  mså»¶æ—¶ç¨‹åº
+  * @param  ms:è®¡æ•°æ€»æ—¶é•¿ï¼Œå•ä½æ¯«ç§’
+  *	@note   ä½¿ç”¨è½¯ä»¶æŸ¥è¯¢çš„æ–¹å¼å®ç° ï¼ˆä¸­æ–­æ—¶é—´æ¯«ç§’çº§ï¼‰
+  * @retval  æ— 
   */
 void SysTick_Delay_Ms(__IO uint32_t ms)
 {
@@ -178,11 +178,11 @@ void SysTick_Delay_Ms(__IO uint32_t ms)
 	
 	for(i=0;i<ms;i++)
 	{
-		// µ±¼ÆÊıÆ÷µÄÖµ¼õĞ¡µ½0µÄÊ±ºò£¬CRTL¼Ä´æÆ÷µÄÎ»16»áÖÃ1
-		// µ±ÖÃ1Ê±£¬¶ÁÈ¡¸ÃÎ»»áÇå0
+		// å½“è®¡æ•°å™¨çš„å€¼å‡å°åˆ°0çš„æ—¶å€™ï¼ŒCRTLå¯„å­˜å™¨çš„ä½16ä¼šç½®1
+		// å½“ç½®1æ—¶ï¼Œè¯»å–è¯¥ä½ä¼šæ¸…0
 		while( !((SysTick->CTRL)&(1<<16)) );
 	}
-	// ¹Ø±ÕSysTick¶¨Ê±Æ÷
+	// å…³é—­SysTickå®šæ—¶å™¨
 	SysTick->CTRL &=~ SysTick_CTRL_ENABLE_Msk;
 }
 /*********************************************END OF FILE**********************/

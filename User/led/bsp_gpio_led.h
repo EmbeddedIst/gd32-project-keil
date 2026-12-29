@@ -3,31 +3,31 @@
 
 #include "gd32h7xx.h"
 
-/* ����LED���ӵ�GPIO�˿�, �û�ֻ��Ҫ�޸�����Ĵ��뼴�ɸı���Ƶ�LED���� */
+/* 定义LED连接的GPIO端口, 用户只需要修改下面的代码即可改变控制的LED引脚 */
 // LED1
-#define LED1_GPIO_PORT          GPIOD                   /* GPIO�˿� */
-#define LED1_GPIO_CLK_PORT 	    RCU_GPIOD               /* GPIO�˿�ʱ�� */
-#define LED1_GPIO_PIN           GPIO_PIN_11             /* ���ӵ�LED1��GPIO */
+#define LED1_GPIO_PORT          GPIOD                   /* GPIO端口 */
+#define LED1_GPIO_CLK_PORT 	    RCU_GPIOD               /* GPIO端口时钟 */
+#define LED1_GPIO_PIN           GPIO_PIN_11             /* 连接到LED1的GPIO */
 
 // LED2
-#define LED2_GPIO_PORT          GPIOF                   /* GPIO�˿� */
-#define LED2_GPIO_CLK_PORT      RCU_GPIOF               /* GPIO�˿�ʱ�� */
-#define LED2_GPIO_PIN           GPIO_PIN_7              /* ���ӵ�LED2��GPIO */
+#define LED2_GPIO_PORT          GPIOF                   /* GPIO端口 */
+#define LED2_GPIO_CLK_PORT      RCU_GPIOF               /* GPIO端口时钟 */
+#define LED2_GPIO_PIN           GPIO_PIN_7              /* 连接到LED2的GPIO */
 
 // LED3
-#define LED3_GPIO_PORT          GPIOD                   /* GPIO�˿� */
-#define LED3_GPIO_CLK_PORT      RCU_GPIOD               /* GPIO�˿�ʱ�� */
-#define LED3_GPIO_PIN           GPIO_PIN_4              /* ���ӵ�LED3��GPIO */
+#define LED3_GPIO_PORT          GPIOD                   /* GPIO端口 */
+#define LED3_GPIO_CLK_PORT      RCU_GPIOD               /* GPIO端口时钟 */
+#define LED3_GPIO_PIN           GPIO_PIN_4              /* 连接到LED3的GPIO */
 
 
-/** ����led�򿪻�رյĺ궨��
+/** 触发led打开或关闭的宏定义
   * 1 - off
   * 0 - on
   */
 #define ON  0
 #define OFF 1
 
-/* ʹ�ñ�׼�Ĺ̼������IO*/
+/* 使用标准的固件库控制IO*/
 #define LED_1(A)	if (A)	\
 					gpio_bit_set(LED1_GPIO_PORT,LED1_GPIO_PIN);\
 					else		\
@@ -44,13 +44,13 @@
 					gpio_bit_reset(LED3_GPIO_PORT,LED3_GPIO_PIN)
 
 
-/* ֱ�Ӳ����Ĵ����ķ�������IO */
-#define	DIGITALHI(P,I)        {GPIO_BOP(P)   =I;}  //���Ϊ�ߵ�ƽ		
-#define DIGITALLO(P,I)        {GPIO_BC(P)    =I;}  //����͵�ƽ
-#define DIGITALTOGGLE(P,I)    {GPIO_OCTL(P) ^=I;}  //�����ת״̬
+/* 直接操作寄存器的方法控制IO */
+#define	DIGITALHI(P,I)        {GPIO_BOP(P)   =I;}  //输出为高电平		
+#define DIGITALLO(P,I)        {GPIO_BC(P)    =I;}  //输出低电平
+#define DIGITALTOGGLE(P,I)    {GPIO_OCTL(P) ^=I;}  //输出反转状态
 
 
-/* �������IO�ĺ� */
+/* 定义控制IO的宏 */
 #define LED1_TOGGLE      DIGITALTOGGLE(LED1_GPIO_PORT,LED1_GPIO_PIN)
 #define LED1_OFF         DIGITALHI(LED1_GPIO_PORT,LED1_GPIO_PIN)
 #define LED1_ON          DIGITALLO(LED1_GPIO_PORT,LED1_GPIO_PIN)

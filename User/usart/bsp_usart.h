@@ -8,13 +8,13 @@
 #define  DEBUG_USARTX_MODE                   0
 
 #if (DEBUG_USARTX_MODE == 0)
-    //¥Æø⁄0-USART0
+    //‰∏≤Âè£0-USART0
     #define  DEBUG_USARTX                   USART0
     #define  DEBUG_USART_CLK                RCU_USART0
     #define  DEBUG_USART_APBXCLKCMD         rcu_periph_clock_enable
     #define  DEBUG_USART_BAUDRATE           115200
     
-    // USART GPIO “˝Ω≈∫Í∂®“Â
+    // USART GPIO ÂºïËÑöÂÆèÂÆö‰πâ
     #define  DEBUG_USART_GPIO_APBXCLKCMD    rcu_periph_clock_enable
     #define  DEBUG_USART_GPIO_CLK_TX           RCU_GPIOA
     #define  DEBUG_USART_GPIO_CLK_RX           RCU_GPIOA

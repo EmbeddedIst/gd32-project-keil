@@ -4,14 +4,14 @@
   * @author   embedfire
   * @version  V1.0
   * @date     2023
-  * @brief    ²âÊÔled
+  * @brief    æµ‹è¯•led
   ******************************************************************************
   * @attention
   *
-  * ÊµÑéÆ½Ì¨£ºÒ°»ğ GDH759IMK6-GD32¿ª·¢°å 
-  * ÂÛÌ³      £ºhttp://www.firebbs.cn
-  * ¹ÙÍø      £ºhttps://embedfire.com/
-  * ÌÔ±¦      £ºhttps://yehuosm.tmall.com/
+  * å®éªŒå¹³å°ï¼šé‡ç« GDH759IMK6-GD32å¼€å‘æ¿ 
+  * è®ºå›      ï¼šhttp://www.firebbs.cn
+  * å®˜ç½‘      ï¼šhttps://embedfire.com/
+  * æ·˜å®      ï¼šhttps://yehuosm.tmall.com/
   *
   ******************************************************************************
   */ 
@@ -23,38 +23,38 @@
 void Soft_Delay(__IO uint32_t nCount); 
 
 /**
-  * @brief  Ö÷º¯Êı
-  * @param  ÎŞ
-  * @retval ÎŞ
+  * @brief  ä¸»å‡½æ•°
+  * @param  æ— 
+  * @retval æ— 
   */
 int main(void)
 {    
 
-    /* ³õÊ¼»¯LED */
+    /* åˆå§‹åŒ–LED */
     LED_GPIO_Config();
         
     while(1) 
     {        
-        /* µãÁÁLED1,¹Ø±ÕLED2, LED3*/
+        /* ç‚¹äº®LED1,å…³é—­LED2, LED3*/
         LED_1(0);
         LED_2(1);
         LED_3(1);
         Soft_Delay(0X8E1A300);
         
-         /* µãÁÁLED1,LED2,¹Ø±ÕLED3 */
+         /* ç‚¹äº®LED1,LED2,å…³é—­LED3 */
         LED_1(0);
         LED_2(0);
         LED_3(1);
         Soft_Delay(0X8E1A300);
 
         
-         /* µãÁÁLED1,LED2,LED3 */
+         /* ç‚¹äº®LED1,LED2,LED3 */
         LED_1(0);
         LED_2(0);
         LED_3(0);
         Soft_Delay(0X8E1A300);
         
-         /* ¹Ø±ÕLED1,LED2,LED1_GPIO_PORTLED3 */
+         /* å…³é—­LED1,LED2,LED1_GPIO_PORTLED3 */
         LED_1(1);
         LED_2(1);
         LED_3(1);
@@ -63,12 +63,12 @@ int main(void)
 }
 
 /**
-  * @brief  ¼òµ¥µÄÑÓÊ±º¯Êı
-  * @param  nCount£º´«ÈëµÄ¼ÆÊıÖµ  
-  * @note   Èí¼şÑÓÊ±º¯Êı£¬Ê¹ÓÃ²»Í¬µÄÏµÍ³Ê±ÖÓ£¬ÑÓÊ±²»Ò»Ñù£¨ÏµÍ³Ê±ÖÓ300mÊ±ÖÓÏÂ£¬µ¥Î»£º1/300000000 s£©£¬ÓÉÓÚº¯Êıµ÷ÓÃµÈ»áËğºÄÊ±¼ä£¬Ö»ÄÜ´ÖÂÔÊ¹ÓÃ
-  * @retval ÎŞ
+  * @brief  ç®€å•çš„å»¶æ—¶å‡½æ•°
+  * @param  nCountï¼šä¼ å…¥çš„è®¡æ•°å€¼  
+  * @note   è½¯ä»¶å»¶æ—¶å‡½æ•°ï¼Œä½¿ç”¨ä¸åŒçš„ç³»ç»Ÿæ—¶é’Ÿï¼Œå»¶æ—¶ä¸ä¸€æ ·ï¼ˆç³»ç»Ÿæ—¶é’Ÿ300mæ—¶é’Ÿä¸‹ï¼Œå•ä½ï¼š1/300000000 sï¼‰ï¼Œç”±äºå‡½æ•°è°ƒç”¨ç­‰ä¼šæŸè€—æ—¶é—´ï¼Œåªèƒ½ç²—ç•¥ä½¿ç”¨
+  * @retval æ— 
   */
-void Soft_Delay(__IO uint32_t nCount)	 //¼òµ¥µÄÑÓÊ±º¯Êı
+void Soft_Delay(__IO uint32_t nCount)	 //ç®€å•çš„å»¶æ—¶å‡½æ•°
 {
 	for(; nCount != 0; nCount--);
 }

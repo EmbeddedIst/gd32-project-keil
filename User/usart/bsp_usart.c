@@ -4,14 +4,14 @@
   * @author     embedfire
   * @version     V1.0
   * @date        2023
-  * @brief   ÖØ¶¨Ïòc¿âprintfº¯Êıµ½usart¶Ë¿Ú
+  * @brief   é‡å®šå‘cåº“printfå‡½æ•°åˆ°usartç«¯å£
   ******************************************************************************
   * @attention
   *
-  * ÊµÑéÆ½Ì¨£ºÒ°»ğ GDH759IMK6 GD32¿ª·¢°å 
-  * ÂÛÌ³      £ºhttp://www.firebbs.cn
-  * ¹ÙÍø      £ºhttps://embedfire.com/
-  * ÌÔ±¦      £ºhttps://yehuosm.tmall.com/
+  * å®éªŒå¹³å°ï¼šé‡ç« GDH759IMK6 GD32å¼€å‘æ¿ 
+  * è®ºå›      ï¼šhttp://www.firebbs.cn
+  * å®˜ç½‘      ï¼šhttps://embedfire.com/
+  * æ·˜å®      ï¼šhttps://yehuosm.tmall.com/
   *
   ******************************************************************************
   */ 
@@ -19,102 +19,102 @@
 #include "usart/bsp_usart.h"
 
  /**
-  * @brief  USART GPIO ÅäÖÃ,¹¤×÷²ÎÊıÅäÖÃ
-  * @param  ÎŞ
-  * @retval ÎŞ
+  * @brief  USART GPIO é…ç½®,å·¥ä½œå‚æ•°é…ç½®
+  * @param  æ— 
+  * @retval æ— 
   */
 void USART_Config(void)
 {
-	// ´ò¿ªGPIOÍâÉèµÄÊ±ÖÓ
+	// æ‰“å¼€GPIOå¤–è®¾çš„æ—¶é’Ÿ
     DEBUG_USART_GPIO_APBXCLKCMD(DEBUG_USART_GPIO_CLK_TX);
     DEBUG_USART_GPIO_APBXCLKCMD(DEBUG_USART_GPIO_CLK_RX);
 	
-	// ´ò¿ª´®¿ÚÍâÉèµÄÊ±ÖÓ
+	// æ‰“å¼€ä¸²å£å¤–è®¾çš„æ—¶é’Ÿ
     DEBUG_USART_APBXCLKCMD(DEBUG_USART_CLK);
     
-	// ½«USART TxµÄGPIOÅäÖÃÎªÍÆÍì¸´ÓÃÄ£Ê½
+	// å°†USART Txçš„GPIOé…ç½®ä¸ºæ¨æŒ½å¤ç”¨æ¨¡å¼
     gpio_af_set(DEBUG_USART_TX_GPIO_PORT, DEBUG_USART_TX_RX_GPIO_AF, DEBUG_USART_TX_GPIO_PIN);
     gpio_mode_set(DEBUG_USART_TX_GPIO_PORT, GPIO_MODE_AF, GPIO_PUPD_PULLUP, DEBUG_USART_TX_GPIO_PIN);
     gpio_output_options_set(DEBUG_USART_TX_GPIO_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_100_220MHZ, DEBUG_USART_TX_GPIO_PIN);
     
-    // ½«USART RxµÄGPIOÅäÖÃÎª¸¡¿ÕÊäÈëÄ£Ê½
+    // å°†USART Rxçš„GPIOé…ç½®ä¸ºæµ®ç©ºè¾“å…¥æ¨¡å¼
     gpio_af_set(DEBUG_USART_RX_GPIO_PORT, DEBUG_USART_TX_RX_GPIO_AF, DEBUG_USART_RX_GPIO_PIN);
     gpio_mode_set(DEBUG_USART_RX_GPIO_PORT, GPIO_MODE_AF, GPIO_PUPD_PULLUP, DEBUG_USART_RX_GPIO_PIN);
     gpio_output_options_set(DEBUG_USART_RX_GPIO_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_100_220MHZ, DEBUG_USART_RX_GPIO_PIN);
 
-	// ÅäÖÃ´®¿ÚµÄ¹¤×÷²ÎÊı
+	// é…ç½®ä¸²å£çš„å·¥ä½œå‚æ•°
     usart_deinit(DEBUG_USARTX);
 
-	// ÅäÖÃ²¨ÌØÂÊ
+	// é…ç½®æ³¢ç‰¹ç‡
     usart_baudrate_set(DEBUG_USARTX, DEBUG_USART_BAUDRATE); 
-	// ÅäÖÃ ÕëÊı¾İ×Ö³¤
+	// é…ç½® é’ˆæ•°æ®å­—é•¿
     usart_word_length_set(DEBUG_USARTX,USART_WL_8BIT);
-	// ÅäÖÃÍ£Ö¹Î»
+	// é…ç½®åœæ­¢ä½
     usart_stop_bit_set(DEBUG_USARTX,USART_STB_1BIT);
-	// ÅäÖÃĞ£ÑéÎ»
+	// é…ç½®æ ¡éªŒä½
     usart_parity_config(DEBUG_USARTX,USART_PM_NONE);
-	// ÅäÖÃÓ²¼şÁ÷¿ØÖÆ
+	// é…ç½®ç¡¬ä»¶æµæ§åˆ¶
     usart_hardware_flow_rts_config(DEBUG_USARTX,USART_RTS_DISABLE);
     usart_hardware_flow_cts_config(DEBUG_USARTX,USART_CTS_DISABLE);
     
-	// ÅäÖÃ¹¤×÷Ä£Ê½£¬ÊÕ·¢Ò»Æğ£¬Ê¹ÄÜ´®¿Ú½ÓÊÕÖĞ¶Ï
+	// é…ç½®å·¥ä½œæ¨¡å¼ï¼Œæ”¶å‘ä¸€èµ·ï¼Œä½¿èƒ½ä¸²å£æ¥æ”¶ä¸­æ–­
     usart_receive_config(DEBUG_USARTX, USART_RECEIVE_ENABLE);
     usart_transmit_config(DEBUG_USARTX, USART_TRANSMIT_ENABLE);
     
-    // ´®¿ÚÖĞ¶ÏÓÅÏÈ¼¶ÅäÖÃ
-	/* ÅäÖÃÖĞ¶ÏÔ´£ºUSART ¡¢ÅäÖÃÇÀÕ¼ÓÅÏÈ¼¶¡¢ ÅäÖÃÏìÓ¦ÓÅÏÈ¼¶¡¢Ê¹ÄÜÖĞ¶ÏÍ¨µÀ*/
+    // ä¸²å£ä¸­æ–­ä¼˜å…ˆçº§é…ç½®
+	/* é…ç½®ä¸­æ–­æºï¼šUSART ã€é…ç½®æŠ¢å ä¼˜å…ˆçº§ã€ é…ç½®å“åº”ä¼˜å…ˆçº§ã€ä½¿èƒ½ä¸­æ–­é€šé“*/
     nvic_irq_enable(DEBUG_USART_IRQ, 1U, 1U);
     
-	// Ê¹ÄÜ´®¿Ú
+	// ä½¿èƒ½ä¸²å£
     usart_enable(DEBUG_USARTX);	      
 }
 
 /**
- * @brief ·¢ËÍÒ»¸ö×Ö½Úº¯Êı
- * @param usart_periph£ºUSARTx(x=0,1,2)/UARTx(x=3,4) 
- * @param ch:Òª·¢ËÍµÄÊı¾İ
- * @note  ÎŞ
- * @retval ÎŞ
+ * @brief å‘é€ä¸€ä¸ªå­—èŠ‚å‡½æ•°
+ * @param usart_periphï¼šUSARTx(x=0,1,2)/UARTx(x=3,4) 
+ * @param ch:è¦å‘é€çš„æ•°æ®
+ * @note  æ— 
+ * @retval æ— 
  */
-void Usart_SendByte(uint32_t usart_periph, uint8_t ch)/*****************  ·¢ËÍÒ»¸ö×Ö½Ú **********************/
+void Usart_SendByte(uint32_t usart_periph, uint8_t ch)/*****************  å‘é€ä¸€ä¸ªå­—èŠ‚ **********************/
 {
-	/* ·¢ËÍÒ»¸ö×Ö½ÚÊı¾İµ½USART */
+	/* å‘é€ä¸€ä¸ªå­—èŠ‚æ•°æ®åˆ°USART */
 	usart_data_transmit(usart_periph,ch);
 		
-	/* µÈ´ı·¢ËÍÊı¾İ¼Ä´æÆ÷Îª¿Õ */
+	/* ç­‰å¾…å‘é€æ•°æ®å¯„å­˜å™¨ä¸ºç©º */
 	while(RESET == usart_flag_get(usart_periph, USART_FLAG_TBE));
 }
 
 /**
- * @brief ·¢ËÍ8Î»µÄÊı×éº¯Êı
- * @param usart_periph£ºUSARTx(x=0,1,2)/UARTx(x=3,4) 
- * @param array:Òª·¢ËÍµÄÊı×é
- * @param num:Êı×é´óĞ¡
- * @note  ÎŞ
- * @retval ÎŞ
+ * @brief å‘é€8ä½çš„æ•°ç»„å‡½æ•°
+ * @param usart_periphï¼šUSARTx(x=0,1,2)/UARTx(x=3,4) 
+ * @param array:è¦å‘é€çš„æ•°ç»„
+ * @param num:æ•°ç»„å¤§å°
+ * @note  æ— 
+ * @retval æ— 
  */
-void Usart_SendArray( uint32_t usart_periph, uint8_t *array, uint16_t num)/****************** ·¢ËÍ8Î»µÄÊı×é ************************/
+void Usart_SendArray( uint32_t usart_periph, uint8_t *array, uint16_t num)/****************** å‘é€8ä½çš„æ•°ç»„ ************************/
 {
   uint8_t i;
 	
 	for(i=0; i<num; i++)
     {
-        /* ·¢ËÍÒ»¸ö×Ö½ÚÊı¾İµ½USART */
+        /* å‘é€ä¸€ä¸ªå­—èŠ‚æ•°æ®åˆ°USART */
         Usart_SendByte(usart_periph,array[i]);	
 
     }
-	/* µÈ´ı·¢ËÍÍê³É */
+	/* ç­‰å¾…å‘é€å®Œæˆ */
     while(RESET == usart_flag_get(usart_periph, USART_FLAG_TC));
 }
 
 /**
- * @brief ·¢ËÍ×Ö·û´®º¯Êı
- * @param usart_periph£ºUSARTx(x=0,1,2)/UARTx(x=3,4) 
- * @param str:Òª·¢ËÍµÄÊı¾İ
- * @note  ÎŞ
- * @retval ÎŞ
+ * @brief å‘é€å­—ç¬¦ä¸²å‡½æ•°
+ * @param usart_periphï¼šUSARTx(x=0,1,2)/UARTx(x=3,4) 
+ * @param str:è¦å‘é€çš„æ•°æ®
+ * @note  æ— 
+ * @retval æ— 
  */
-void Usart_SendString(uint32_t usart_periph, char *str)/*****************  ·¢ËÍ×Ö·û´® **********************/
+void Usart_SendString(uint32_t usart_periph, char *str)/*****************  å‘é€å­—ç¬¦ä¸² **********************/
 {
     unsigned int k=0;
     do 
@@ -123,61 +123,61 @@ void Usart_SendString(uint32_t usart_periph, char *str)/*****************  ·¢ËÍ×
         k++;
     } while(*(str + k)!='\0');
 
-    /* µÈ´ı·¢ËÍÍê³É */
+    /* ç­‰å¾…å‘é€å®Œæˆ */
     while(RESET == usart_flag_get(usart_periph, USART_FLAG_TC));
 }
 
 /**
- * @brief ·¢ËÍÒ»¸ö16Î»Êıº¯Êı
- * @param usart_periph£ºUSARTx(x=0,1,2)/UARTx(x=3,4) 
- * @param data:Òª·¢ËÍµÄÊı¾İ
- * @note  ÎŞ
- * @retval ÎŞ
+ * @brief å‘é€ä¸€ä¸ª16ä½æ•°å‡½æ•°
+ * @param usart_periphï¼šUSARTx(x=0,1,2)/UARTx(x=3,4) 
+ * @param data:è¦å‘é€çš„æ•°æ®
+ * @note  æ— 
+ * @retval æ— 
  */
-void Usart_SendHalfWord(uint32_t usart_periph, uint16_t data)/*****************  ·¢ËÍÒ»¸ö16Î»Êı **********************/
+void Usart_SendHalfWord(uint32_t usart_periph, uint16_t data)/*****************  å‘é€ä¸€ä¸ª16ä½æ•° **********************/
 {
 	uint8_t temp_h, temp_l;
 	
-	/* È¡³ö¸ß°ËÎ» */
+	/* å–å‡ºé«˜å…«ä½ */
 	temp_h = (data&0XFF00)>>8;
-	/* È¡³öµÍ°ËÎ» */
+	/* å–å‡ºä½å…«ä½ */
 	temp_l = data&0XFF;
 	
-	/* ·¢ËÍ¸ß°ËÎ» */
+	/* å‘é€é«˜å…«ä½ */
 	usart_data_transmit(usart_periph,temp_h);	
 	while(RESET == usart_flag_get(DEBUG_USARTX, USART_FLAG_TBE));
 	
-	/* ·¢ËÍµÍ°ËÎ» */
+	/* å‘é€ä½å…«ä½ */
 	usart_data_transmit(usart_periph,temp_l);	
     while(RESET == usart_flag_get(DEBUG_USARTX, USART_FLAG_TBE));
 }
 
 /**
- * @brief ½«Ò»¸ö×Ö·ûĞ´Èëµ½ÎÄ¼şÖĞ) 
- * @param ch: ÒªĞ´ÈëµÄ×Ö·û
- * @param f: Ö¸ÏòFILE½á¹¹µÄÖ¸Õë
- * @note  ÎŞ
- * @retval ³É¹¦£¬·µ»Ø¸Ã×Ö·û
+ * @brief å°†ä¸€ä¸ªå­—ç¬¦å†™å…¥åˆ°æ–‡ä»¶ä¸­) 
+ * @param ch: è¦å†™å…¥çš„å­—ç¬¦
+ * @param f: æŒ‡å‘FILEç»“æ„çš„æŒ‡é’ˆ
+ * @note  æ— 
+ * @retval æˆåŠŸï¼Œè¿”å›è¯¥å­—ç¬¦
  */
-int fputc(int ch, FILE *f)///ÖØ¶¨Ïòc¿âº¯Êıprintfµ½´®¿Ú£¬ÖØ¶¨Ïòºó¿ÉÊ¹ÓÃprintfº¯Êı
+int fputc(int ch, FILE *f)///é‡å®šå‘cåº“å‡½æ•°printfåˆ°ä¸²å£ï¼Œé‡å®šå‘åå¯ä½¿ç”¨printfå‡½æ•°
 {
-	/* ·¢ËÍÒ»¸ö×Ö½ÚÊı¾İµ½´®¿Ú */
+	/* å‘é€ä¸€ä¸ªå­—èŠ‚æ•°æ®åˆ°ä¸²å£ */
     usart_data_transmit(DEBUG_USARTX, (uint8_t)ch);
 		
-	/* µÈ´ı·¢ËÍÍê±Ï */
+	/* ç­‰å¾…å‘é€å®Œæ¯• */
     while(RESET == usart_flag_get(DEBUG_USARTX, USART_FLAG_TBE));
     return ch;
 }
 
 /**
- * @brief ´ÓÎÄ¼şÖĞ¶Á³öÒ»¸ö×Ö·û
- * @param f: Ö¸ÏòFILE½á¹¹µÄÖ¸Õë
- * @note  ÎŞ
- * @retval ³É¹¦£¬·µ»Ø½ÓÊÕ×Ö·û
+ * @brief ä»æ–‡ä»¶ä¸­è¯»å‡ºä¸€ä¸ªå­—ç¬¦
+ * @param f: æŒ‡å‘FILEç»“æ„çš„æŒ‡é’ˆ
+ * @note  æ— 
+ * @retval æˆåŠŸï¼Œè¿”å›æ¥æ”¶å­—ç¬¦
  */
-int fgetc(FILE *f)///ÖØ¶¨Ïòc¿âº¯Êıscanfµ½´®¿Ú£¬ÖØĞ´Ïòºó¿ÉÊ¹ÓÃscanf¡¢getcharµÈº¯Êı
+int fgetc(FILE *f)///é‡å®šå‘cåº“å‡½æ•°scanfåˆ°ä¸²å£ï¼Œé‡å†™å‘åå¯ä½¿ç”¨scanfã€getcharç­‰å‡½æ•°
 {
-	/* µÈ´ı´®¿ÚÊäÈëÊı¾İ */
+	/* ç­‰å¾…ä¸²å£è¾“å…¥æ•°æ® */
     while(RESET == usart_flag_get(DEBUG_USARTX, USART_FLAG_RBNE));
     return (int)usart_data_receive(DEBUG_USARTX);
 }

@@ -4,14 +4,14 @@
   * @author   embedfire
   * @version  V1.0
   * @date     2023
-  * @brief    ledÓ¦ÓÃº¯Êý½Ó¿Ú
+  * @brief    ledåº”ç”¨å‡½æ•°æŽ¥å£
   ******************************************************************************
   * @attention
   *
-  * ÊµÑéÆ½Ì¨£ºÒ°»ð GDH759IMK6-GD32¿ª·¢°å 
-  * ÂÛÌ³      £ºhttp://www.firebbs.cn
-  * ¹ÙÍø      £ºhttps://embedfire.com/
-  * ÌÔ±¦      £ºhttps://yehuosm.tmall.com/
+  * å®žéªŒå¹³å°ï¼šé‡Žç« GDH759IMK6-GD32å¼€å‘æ¿ 
+  * è®ºå›      ï¼šhttp://www.firebbs.cn
+  * å®˜ç½‘      ï¼šhttps://embedfire.com/
+  * æ·˜å®      ï¼šhttps://yehuosm.tmall.com/
   *
   ******************************************************************************
   */
@@ -19,31 +19,31 @@
 #include "led/bsp_gpio_led.h"    
 
  /**
-  * @brief  ³õÊ¼»¯¿ØÖÆLEDµÄIO
-  * @param  ÎÞ
-  * @retval ÎÞ
+  * @brief  åˆå§‹åŒ–æŽ§åˆ¶LEDçš„IO
+  * @param  æ— 
+  * @retval æ— 
   */
 void LED_GPIO_Config(void)
 {		
 
-    /*¿ªÆôLEDÏà¹ØµÄGPIOÍâÉèÊ±ÖÓ*/
+    /*å¼€å¯LEDç›¸å…³çš„GPIOå¤–è®¾æ—¶é’Ÿ*/
     rcu_periph_clock_enable(LED1_GPIO_CLK_PORT);
     rcu_periph_clock_enable(LED2_GPIO_CLK_PORT);
     rcu_periph_clock_enable(LED3_GPIO_CLK_PORT);
 
-    /*Ñ¡ÔñÒª¿ØÖÆµÄGPIOÒý½Å¡¢ÉèÖÃGPIOÄ£Ê½ÎªÍ¨ÓÃÍÆÍìÊä³ö¡¢ÉèÖÃGPIOËÙÂÊÎª50MHz*/
+    /*é€‰æ‹©è¦æŽ§åˆ¶çš„GPIOå¼•è„šã€è®¾ç½®GPIOæ¨¡å¼ä¸ºé€šç”¨æŽ¨æŒ½è¾“å‡ºã€è®¾ç½®GPIOé€ŸçŽ‡ä¸º50MHz*/
     gpio_mode_set(LED1_GPIO_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, LED1_GPIO_PIN);
     gpio_output_options_set(LED1_GPIO_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_100_220MHZ, LED1_GPIO_PIN);
     
-    /*Ñ¡ÔñÒª¿ØÖÆµÄGPIOÒý½Å¡¢ÉèÖÃGPIOÄ£Ê½ÎªÍ¨ÓÃÍÆÍìÊä³ö¡¢ÉèÖÃGPIOËÙÂÊÎª50MHz*/
+    /*é€‰æ‹©è¦æŽ§åˆ¶çš„GPIOå¼•è„šã€è®¾ç½®GPIOæ¨¡å¼ä¸ºé€šç”¨æŽ¨æŒ½è¾“å‡ºã€è®¾ç½®GPIOé€ŸçŽ‡ä¸º50MHz*/
     gpio_mode_set(LED2_GPIO_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, LED2_GPIO_PIN);
     gpio_output_options_set(LED2_GPIO_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_100_220MHZ, LED2_GPIO_PIN);
     
-    /*Ñ¡ÔñÒª¿ØÖÆµÄGPIOÒý½Å¡¢ÉèÖÃGPIOÄ£Ê½ÎªÍ¨ÓÃÍÆÍìÊä³ö¡¢ÉèÖÃGPIOËÙÂÊÎª50MHz*/
+    /*é€‰æ‹©è¦æŽ§åˆ¶çš„GPIOå¼•è„šã€è®¾ç½®GPIOæ¨¡å¼ä¸ºé€šç”¨æŽ¨æŒ½è¾“å‡ºã€è®¾ç½®GPIOé€ŸçŽ‡ä¸º50MHz*/
     gpio_mode_set(LED3_GPIO_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, LED3_GPIO_PIN);
     gpio_output_options_set(LED3_GPIO_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_100_220MHZ, LED3_GPIO_PIN);
      
-    /* ¹Ø±ÕËùÓÐledµÆ*/
+    /* å…³é—­æ‰€æœ‰ledç¯*/
     gpio_bit_set(LED1_GPIO_PORT, LED1_GPIO_PIN);
     gpio_bit_set(LED2_GPIO_PORT, LED2_GPIO_PIN);
     gpio_bit_set(LED3_GPIO_PORT, LED3_GPIO_PIN);
