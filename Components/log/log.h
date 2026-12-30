@@ -1,6 +1,7 @@
 #ifndef LOG_H
 #define LOG_H
 
+#include <stdarg.h>
 #include <stddef.h>
 
 #define LOG_LEVEL_NONE  0
@@ -48,5 +49,15 @@ void log_write(char level, const char *tag, const char *fmt, ...);
 #else
 #define LOG_D(tag, ...) ((void)0)
 #endif
+
+
+#ifndef FMT_SIZE
+/*定义一个宏, 快速返回格式化后的字符串*/
+#define FMT_SIZE 64
+#endif
+
+char *fmt_into(char *buf, size_t size, const char *fmt, ...);
+
+#define FMT(...) fmt_into((char[FMT_SIZE]){0}, FMT_SIZE, __VA_ARGS__)
 
 #endif

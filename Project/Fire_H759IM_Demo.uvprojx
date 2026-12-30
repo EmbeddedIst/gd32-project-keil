@@ -340,7 +340,7 @@
               <MiscControls>-Wno-invalid-source-encoding</MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\Components;..\Components\led;..\Components\systick;..\Components\usart;..\Components\log</IncludePath>
+              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\Components;..\Components\led;..\Components\systick;..\Components\usart;..\Components\log;..\Components\fatfs\FATFS;..\Components\fatfs\ospi;..\Components\key;..\Components\fatfs</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -723,6 +723,51 @@
               <FileName>app.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Components\app.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>fatfs</GroupName>
+          <Files>
+            <File>
+              <FileName>diskio.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\FATFS\diskio.c</FilePath>
+            </File>
+            <File>
+              <FileName>ff.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\FATFS\ff.c</FilePath>
+            </File>
+            <File>
+              <FileName>ffsystem.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\FATFS\ffsystem.c</FilePath>
+            </File>
+            <File>
+              <FileName>ffunicode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\FATFS\ffunicode.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_ospi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\ospi\bsp_ospi.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_ospi_gd25q64.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\ospi\bsp_ospi_gd25q64.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_ospi_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\ospi\bsp_ospi_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>fatfs.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\fatfs.c</FilePath>
             </File>
           </Files>
         </Group>

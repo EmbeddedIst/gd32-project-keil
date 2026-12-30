@@ -24,6 +24,14 @@ add_library(gd32_code OBJECT ${SRCS}
         Components/usart/bsp_usart.h
         Components/log/log.h
         Components/app.h
+        Components/key/bsp_gpio_key.h
+        Components/fatfs/FATFS/diskio.h
+        Components/fatfs/FATFS/ff.h
+        Components/fatfs/FATFS/ffconf.h
+        Components/fatfs/ospi/bsp_ospi.h
+        Components/fatfs/ospi/bsp_ospi_gd25q64.h
+        Components/fatfs/ospi/bsp_ospi_test.h
+        Components/fatfs/fatfs.h
 )
 
 target_include_directories(gd32_code PRIVATE
@@ -35,6 +43,10 @@ target_include_directories(gd32_code PRIVATE
         Project/RTE/_gpio_led
         User
         Components
+        Components/fatfs
+        Components/fatfs/FATFS
+        Components/fatfs/ospi
+        Components/key
         Components/led
         Components/systick
         Components/usart

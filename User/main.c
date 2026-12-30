@@ -23,7 +23,10 @@
 #include "bsp_gpio_led.h"
 
 #include "app.h"
+#include "ff.h"
 #include "log.h"
+#include "bsp_gpio_key.h"
+#include "fatfs.h"
 
 /**
   * @brief  简单的延时函数
@@ -49,6 +52,7 @@ static void Test_Led() {
 
     /* 初始化串口 */
     USART_Config();
+    LOG_D("angcyo", "Test_Led");
 
     LOG_D("angcyo", "main1");
     LOG_I("angcyo", "main2");
@@ -90,6 +94,50 @@ static void Test_Led() {
     }
 }
 
+
+static FIL fnew; /* 文件对象 */
+static UINT fnum; /* 文件成功读写数量 */
+
+static BYTE WriteBuffer[] = "欢迎使用野火STM32开发板 今天是个好日子，新建文件系统测试文件\r\n"; /* 写缓冲区*/
+
+/**
+ * @brief  测试Flash
+ */
+static void Test_Flash() {
+    App_Init();
+    USART_Config();
+    LOG_D("angcyo", "Test_Flash");
+    uint32_t flashid = 0;
+
+    /* 按键端口初始化 */
+    //KEY_GPIO_Config();
+
+    /* LED初始化 */
+    LED_GPIO_Config();
+
+    LOG_D("angcyo", "****** 这是一个SPI FLASH 文件系统实验 ******");
+
+    /*初始化文件系统*/
+    const Result_t ret = FatFs_Init();
+    if (ret.success) {
+        LOG_D("angcyo", ret.message);
+    } else {
+        LOG_E("angcyo", ret.message);
+    }
+    while (1);
+}
+
+/**
+ * @brief  测试按键
+ */
+static void Test_Key() {
+    App_Init();
+    USART_Config();
+    LOG_D("angcyo", "Test_Key");
+    /* 按键端口初始化 */
+    KEY_GPIO_Config();
+}
+
 //MARK: - main
 
 /**
@@ -97,5 +145,6 @@ static void Test_Led() {
   * @retval 无
   */
 int main(void) {
-    Test_Led();
+    //Test_Led();
+    Test_Flash();
 }

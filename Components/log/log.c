@@ -34,3 +34,13 @@ void log_write(const char level, const char *tag, const char *fmt, ...) {
     buf[n++] = '\n';
     s_output(buf, (size_t) n);
 }
+
+__attribute__((format(printf, 3, 4))) // GCC/Clang 参数类型检查
+char *fmt_into(char *buf, const size_t size, const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    if (vsnprintf(buf, size, fmt, ap) < 0)
+        buf[0] = '\0';
+    va_end(ap);
+    return buf;
+}

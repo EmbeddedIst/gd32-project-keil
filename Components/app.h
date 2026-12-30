@@ -6,9 +6,26 @@
 #define APP_H
 
 #define DEBUG /* 定义 DEBUG 表示打开调试信息输出 */
+#include <stdbool.h>
 //#define LOG_LEVEL LOG_LEVEL_WARN     /* 本文件输出全部日志 */
-
-#endif //APP_H
 
 /** 应用初始化 */
 void App_Init();
+
+/**定义一个返回结构体
+ * - 表示成功/失败的状态
+ * - 失败时, 额外存储失败的信息
+ * - 成功时, message为提示的信息
+ */
+typedef struct {
+    bool success;
+    char message[256];
+} Result_t;
+
+Result_t make_result(const bool success, const char *fmt, ...)
+__attribute__((format(printf, 2, 3)));
+
+#define Result_OK(...)  make_result(true,  __VA_ARGS__)
+#define Result_Err(...) make_result(false, __VA_ARGS__)
+
+#endif //APP_H
