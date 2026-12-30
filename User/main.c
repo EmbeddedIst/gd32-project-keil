@@ -25,14 +25,23 @@
 #include "app.h"
 #include "log.h"
 
-void Soft_Delay(__IO uint32_t nCount);
-
 /**
-  * @brief  主函数
-  * @param  无
+  * @brief  简单的延时函数
+  * @param nCount 传入的计数值
+  * @note   软件延时函数，使用不同的系统时钟，延时不一样（系统时钟300m时钟下，单位：1/300000000 s），由于函数调用等会损耗时间，只能粗略使用
   * @retval 无
   */
-int main(void) {
+static void Soft_Delay(__IO uint32_t nCount) //简单的延时函数
+{
+    for (; nCount != 0; nCount--);
+}
+
+//MARK: - Test
+
+/**
+ * @brief  测试LED
+ */
+static void Test_Led() {
     App_Init();
 
     /* 初始化LED */
@@ -81,15 +90,12 @@ int main(void) {
     }
 }
 
+//MARK: - main
+
 /**
-  * @brief  简单的延时函数
-  * @param  nCount：传入的计数值
-  * @note   软件延时函数，使用不同的系统时钟，延时不一样（系统时钟300m时钟下，单位：1/300000000 s），由于函数调用等会损耗时间，只能粗略使用
+  * @brief 主函数
   * @retval 无
   */
-void Soft_Delay(__IO uint32_t nCount) //简单的延时函数
-{
-    for (; nCount != 0; nCount--);
+int main(void) {
+    Test_Led();
 }
-
-/*********************************************END OF FILE**********************/
