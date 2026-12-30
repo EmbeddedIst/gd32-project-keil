@@ -24,7 +24,7 @@
   * @retval 无
   */
 void LED_GPIO_Config(void)
-{		
+{
 
     /*开启LED相关的GPIO外设时钟*/
     rcu_periph_clock_enable(LED1_GPIO_CLK_PORT);
