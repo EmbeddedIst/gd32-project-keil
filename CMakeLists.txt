@@ -14,10 +14,15 @@ set(CMAKE_C_STANDARD 11)
 file(GLOB_RECURSE SRCS CONFIGURE_DEPENDS
         User/*.c
         Firmware/GD32H7xx_standard_peripheral/Source/*.c
+        Components/*.c
 )
 
 # OBJECT 库：先保证代码分析，不做链接
-add_library(gd32_code OBJECT ${SRCS})
+add_library(gd32_code OBJECT ${SRCS}
+        Components/led/bsp_gpio_led.h
+        Components/systick/systick.h
+        Components/usart/bsp_usart.h
+)
 
 target_include_directories(gd32_code PRIVATE
         Firmware/CMSIS
@@ -27,9 +32,9 @@ target_include_directories(gd32_code PRIVATE
         Project/RTE
         Project/RTE/_gpio_led
         User
-        User/led
-        User/systick
-        User/usart
+        Components/led
+        Components/systick
+        Components/usart
 )
 
 # 按 Keil 工程的 Define 栏修改

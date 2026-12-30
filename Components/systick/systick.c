@@ -36,7 +36,7 @@ OF SUCH DAMAGE.
 */
 
 #include "gd32h7xx.h"
-#include "systick/systick.h"
+#include "systick.h"
 
 volatile static uint32_t delay;
 
