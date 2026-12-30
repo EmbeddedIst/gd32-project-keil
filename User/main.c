@@ -22,6 +22,8 @@
 #include "bsp_usart.h"
 #include "bsp_gpio_led.h"
 
+#include "app.h"
+#include "log.h"
 
 void Soft_Delay(__IO uint32_t nCount);
 
@@ -31,45 +33,51 @@ void Soft_Delay(__IO uint32_t nCount);
   * @retval 无
   */
 int main(void) {
+    App_Init();
+
     /* 初始化LED */
     LED_GPIO_Config();
 
     /* 初始化串口 */
     USART_Config();
 
-    Usart_SendString(DEBUG_USARTX, "main1\n");
-    Usart_SendString(DEBUG_USARTX, "main2\r");
-    printf("main3\r\n");
+    LOG_D("angcyo", "main1");
+    LOG_I("angcyo", "main2");
+    LOG_W("angcyo", "main3");
+    LOG_E("angcyo", "main4");
 
     while (1) {
         /* 点亮LED1,关闭LED2, LED3*/
-        printf("STEP 1");
+        //printf("STEP 1");
+        LOG_D("angcyo", "STEP 1 开始▶️😍");
         LED_1(0);
         LED_2(1);
         LED_3(1);
+        //LOG_D("angcyo", "STEP 1");
         Soft_Delay(0X8E1A300);
 
         /* 点亮LED1,LED2,关闭LED3 */
-        printf("STEP 2");
+        //printf("STEP 2");
         LED_1(0);
         LED_2(0);
         LED_3(1);
         Soft_Delay(0X8E1A300);
 
-
         /* 点亮LED1,LED2,LED3 */
-        printf("STEP 3");
+        //printf("STEP 3");
         LED_1(0);
         LED_2(0);
         LED_3(0);
         Soft_Delay(0X8E1A300);
 
         /* 关闭LED1,LED2,LED1_GPIO_PORTLED3 */
-        printf("STEP 4");
+        //printf("STEP 4");
         LED_1(1);
         LED_2(1);
         LED_3(1);
         Soft_Delay(0X8E1A300);
+
+        LOG_D("angcyo", "...结束😮!");
     }
 }
 

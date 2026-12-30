@@ -22,6 +22,8 @@ add_library(gd32_code OBJECT ${SRCS}
         Components/led/bsp_gpio_led.h
         Components/systick/systick.h
         Components/usart/bsp_usart.h
+        Components/log/log.h
+        Components/app.h
 )
 
 target_include_directories(gd32_code PRIVATE
@@ -32,9 +34,11 @@ target_include_directories(gd32_code PRIVATE
         Project/RTE
         Project/RTE/_gpio_led
         User
+        Components
         Components/led
         Components/systick
         Components/usart
+        Components/log
 )
 
 # 按 Keil 工程的 Define 栏修改
