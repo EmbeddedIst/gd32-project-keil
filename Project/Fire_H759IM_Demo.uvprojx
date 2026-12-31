@@ -724,6 +724,16 @@
               <FileType>1</FileType>
               <FilePath>..\Components\app.c</FilePath>
             </File>
+            <File>
+              <FileName>fatfs_api.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs_api.c</FilePath>
+            </File>
+            <File>
+              <FileName>key_api.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\key_api.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -765,9 +775,9 @@
               <FilePath>..\Components\fatfs\ospi\bsp_ospi_test.c</FilePath>
             </File>
             <File>
-              <FileName>fatfs.c</FileName>
+              <FileName>bsp_gpio_key.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\fatfs.c</FilePath>
+              <FilePath>..\Components\key\bsp_gpio_key.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -19,14 +19,14 @@
 #include "gd32h7xx.h"
 #include <stdio.h>
 
-#include "bsp_usart.h"
 #include "bsp_gpio_led.h"
 
 #include "app.h"
 #include "ff.h"
 #include "log.h"
 #include "bsp_gpio_key.h"
-#include "fatfs.h"
+#include "key_api.h"
+#include "fatfs_api.h"
 
 /**
   * @brief  简单的延时函数
@@ -44,14 +44,9 @@ static void Soft_Delay(__IO uint32_t nCount) //简单的延时函数
 /**
  * @brief  测试LED
  */
-static void Test_Led() {
-    App_Init();
+static void Test_Led(void) {
+    app_init(true, true, true, -1);
 
-    /* 初始化LED */
-    LED_GPIO_Config();
-
-    /* 初始化串口 */
-    USART_Config();
     LOG_D("angcyo", "Test_Led");
 
     LOG_D("angcyo", "main1");
@@ -103,17 +98,10 @@ static BYTE WriteBuffer[] = "欢迎使用野火STM32开发板 今天是个好日
 /**
  * @brief  测试Flash
  */
-static void Test_Flash() {
-    App_Init();
-    USART_Config();
+static void Test_Flash(void) {
+    app_init(true, true, true, -1);
     LOG_D("angcyo", "Test_Flash");
     uint32_t flashid = 0;
-
-    /* 按键端口初始化 */
-    //KEY_GPIO_Config();
-
-    /* LED初始化 */
-    LED_GPIO_Config();
 
     LOG_D("angcyo", "****** 这是一个SPI FLASH 文件系统实验 ******");
 
@@ -127,15 +115,55 @@ static void Test_Flash() {
     while (1);
 }
 
+typedef struct {
+    uint32_t port;
+    uint16_t pin;
+} pin_t;
+
+static pin_t k1 = {.port = KEY1_GPIO_PORT, .pin = KEY1_GPIO_PIN};
+static pin_t k2 = {.port = KEY2_GPIO_PORT, .pin = KEY2_GPIO_PIN};
+
+static bool pin_read(const void *hw) {
+    const pin_t *p = hw;
+    return is_key_down(p->port, p->pin);
+}
+
+static void on_key(const uint8_t id, const key_event_t ev, const uint8_t clicks, const void *user) {
+    //(void) id;
+    //(void) user;
+    if (ev == KEY_EV_PRESS) {
+        /* 按下处理 */
+        LOG_D("angcyo", FMT("按键[%d]按下", id));
+    } else if (ev == KEY_EV_RELEASE) {
+        /* 抬起处理 */
+        LOG_D("angcyo", FMT("按键[%d]抬起", id));
+    } else if (ev == KEY_EV_LONG) {
+        /* 长按处理 */
+        LOG_D("angcyo", FMT("按键[%d]长按", id));
+    } else if (ev == KEY_EV_CLICK) {
+        /* 短按处理 */
+        LOG_D("angcyo", FMT("按键[%d]短按, clicks:%d", id, clicks));
+    }
+}
+
 /**
  * @brief  测试按键
  */
-static void Test_Key() {
-    App_Init();
-    USART_Config();
+static void Test_Key(void) {
+    app_init(true, true, true, SystemCoreClock / 1000U);
     LOG_D("angcyo", "Test_Key");
-    /* 按键端口初始化 */
-    KEY_GPIO_Config();
+    __disable_irq();
+    key_register(pin_read, &k1, true, on_key, NULL);
+    key_register(pin_read, &k2, true, on_key, NULL);
+    __enable_irq();
+
+    // 主循环
+    while (1) {
+        // 定时器中断，每 5ms
+        //key_scan();
+        key_dispatch(); // 回调在这里执行
+        //other_tasks();
+    }
 }
 
 //MARK: - main
@@ -146,5 +174,6 @@ static void Test_Key() {
   */
 int main(void) {
     //Test_Led();
-    Test_Flash();
+    //Test_Flash();
+    Test_Key();
 }

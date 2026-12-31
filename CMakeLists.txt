@@ -31,7 +31,8 @@ add_library(gd32_code OBJECT ${SRCS}
         Components/fatfs/ospi/bsp_ospi.h
         Components/fatfs/ospi/bsp_ospi_gd25q64.h
         Components/fatfs/ospi/bsp_ospi_test.h
-        Components/fatfs/fatfs.h
+        Components/fatfs_api.h
+        Components/key_api.h
 )
 
 target_include_directories(gd32_code PRIVATE

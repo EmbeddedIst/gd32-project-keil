@@ -35,8 +35,6 @@ OF SUCH DAMAGE.
 #ifndef GD32H7XX_IT_H
 #define GD32H7XX_IT_H
 
-#include "gd32h7xx.h"
-
 /* function declarations */
 /* this function handles NMI exception */
 void NMI_Handler(void);

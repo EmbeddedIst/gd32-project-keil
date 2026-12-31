@@ -33,9 +33,8 @@ OF SUCH DAMAGE.
 */
 
 #include "gd32h7xx_it.h"
-#include "main.h"
-#include "usart/bsp_usart.h"
 
+#include "key_api.h"
 
 /*!
     \brief      this function handles NMI exception
@@ -149,6 +148,11 @@ void PendSV_Handler(void)
 */
 void SysTick_Handler(void)
 {
+    static uint8_t ms;
+    if (++ms >= KEY_SCAN_MS) {
+        ms = 0;
+        key_scan();
+    }
 }
 
 /**

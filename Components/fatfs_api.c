@@ -37,7 +37,7 @@ static BYTE work[FF_MAX_SS]; /* Work area (larger is better for processing time)
 static BYTE ReadBuffer[1024] = {0}; /* 读缓冲区 */
 
 /** 初始化FatFs文件系统*/
-Result_t FatFs_Init() {
+extern Result_t FatFs_Init(void) {
     /*使能cache*/
     cache_enable();
 

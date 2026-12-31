@@ -2,6 +2,10 @@
 
 #include <stdbool.h>
 #include <stdio.h>
+
+#include "bsp_gpio_key.h"
+#include "bsp_gpio_led.h"
+#include "bsp_usart.h"
 #include "log.h"
 
 /**
@@ -25,7 +29,29 @@ Result_t make_result(const bool success, const char *fmt, ...) {
     return ret;
 }
 
-/** 应用初始化 */
-void App_Init() {
+/**
+ * @param init_led 是否初始化LED
+ * @param init_key 是否初始化按键
+ * @param init_usart 是否初始化串口
+ * @param init_ticks 定时器初始化值，单位毫秒. >0 表示初始化定时器
+ */
+void app_init(const bool init_led, const bool init_key, const bool init_usart, const int32_t init_ticks) {
     log_init(log_output);
+
+    if (init_led) {
+        /* 初始化LED */
+        LED_GPIO_Config();
+    }
+    if (init_key) {
+        /* 按键端口初始化 */
+        KEY_GPIO_Config();
+    }
+    if (init_usart) {
+        /* 初始化串口 */
+        USART_Config();
+    }
+    if (init_ticks > 0) {
+        /* 初始化定时器 */
+        SysTick_Config(init_ticks);
+    }
 }
