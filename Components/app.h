@@ -16,7 +16,7 @@
  * @param init_usart 是否初始化串口
  * @param init_ticks 是否初始化定时器
  */
-void app_init(bool init_led, bool init_key, bool init_usart, bool init_ticks);
+extern void app_init(bool init_led, bool init_key, bool init_usart, bool init_ticks);
 
 /**定义一个返回结构体
  * - 表示成功/失败的状态
@@ -28,7 +28,7 @@ typedef struct {
     char message[256];
 } result_t;
 
-result_t make_result(bool success, const char *fmt, ...)
+extern result_t make_result(bool success, const char *fmt, ...)
 __attribute__((format(printf, 2, 3)));
 
 #define Result_OK(...)  make_result(true,  __VA_ARGS__)

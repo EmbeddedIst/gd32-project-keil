@@ -17,7 +17,7 @@ static void log_output(const char *data, const size_t len) {
     printf("%.*s", (int) len, data); /* data 没有 '\0' 结尾保证，必须限定长度 */
 }
 
-result_t make_result(const bool success, const char *fmt, ...) {
+extern result_t make_result(const bool success, const char *fmt, ...) {
     result_t ret = {.success = success};
     va_list ap;
 
@@ -35,7 +35,7 @@ result_t make_result(const bool success, const char *fmt, ...) {
  * @param init_usart 是否初始化串口
  * @param init_ticks 是否初始化定时器
  */
-void app_init(const bool init_led, const bool init_key, const bool init_usart, const bool init_ticks) {
+extern void app_init(const bool init_led, const bool init_key, const bool init_usart, const bool init_ticks) {
     log_init(log_output);
 
     if (init_led) {
