@@ -45,7 +45,7 @@ static void Soft_Delay(__IO uint32_t nCount) //简单的延时函数
  * @brief  测试LED
  */
 static void Test_Led(void) {
-    app_init(true, true, true, -1);
+    app_init(true, true, true, false);
 
     LOG_D("angcyo", "Test_Led");
 
@@ -99,7 +99,7 @@ static BYTE WriteBuffer[] = "欢迎使用野火STM32开发板 今天是个好日
  * @brief  测试Flash
  */
 static void Test_Flash(void) {
-    app_init(true, true, true, -1);
+    app_init(true, true, true, true);
     LOG_D("angcyo", "Test_Flash");
     uint32_t flashid = 0;
 
@@ -150,7 +150,7 @@ static void on_key(const uint8_t id, const key_event_t ev, const uint8_t clicks,
  * @brief  测试按键
  */
 static void Test_Key(void) {
-    app_init(true, true, true, SystemCoreClock / 1000U);
+    app_init(true, true, true, true);
     LOG_D("angcyo", "Test_Key");
     __disable_irq();
     key_register(pin_read, &k1, true, on_key, NULL);
@@ -174,6 +174,6 @@ static void Test_Key(void) {
   */
 int main(void) {
     //Test_Led();
-    //Test_Flash();
-    Test_Key();
+    //Test_Key();
+    Test_Flash();
 }

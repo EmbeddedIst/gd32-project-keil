@@ -33,9 +33,9 @@ result_t make_result(const bool success, const char *fmt, ...) {
  * @param init_led 是否初始化LED
  * @param init_key 是否初始化按键
  * @param init_usart 是否初始化串口
- * @param init_ticks 定时器初始化值，单位毫秒. >0 表示初始化定时器
+ * @param init_ticks 是否初始化定时器
  */
-void app_init(const bool init_led, const bool init_key, const bool init_usart, const int32_t init_ticks) {
+void app_init(const bool init_led, const bool init_key, const bool init_usart, const bool init_ticks) {
     log_init(log_output);
 
     if (init_led) {
@@ -50,8 +50,8 @@ void app_init(const bool init_led, const bool init_key, const bool init_usart, c
         /* 初始化串口 */
         USART_Config();
     }
-    if (init_ticks > 0) {
+    if (init_ticks) {
         /* 初始化定时器 */
-        SysTick_Config(init_ticks);
+        SysTick_Config(SystemCoreClock / 1000U);
     }
 }

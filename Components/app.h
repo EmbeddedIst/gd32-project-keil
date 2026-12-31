@@ -14,9 +14,9 @@
  * @param init_led 是否初始化LED
  * @param init_key 是否初始化按键
  * @param init_usart 是否初始化串口
- * @param init_ticks 定时器初始化值，单位毫秒. >0 表示初始化定时器
+ * @param init_ticks 是否初始化定时器
  */
-void app_init(bool init_led, bool init_key, bool init_usart, int32_t init_ticks);
+void app_init(bool init_led, bool init_key, bool init_usart, bool init_ticks);
 
 /**定义一个返回结构体
  * - 表示成功/失败的状态
