@@ -44,3 +44,36 @@ char *fmt_into(char *buf, const size_t size, const char *fmt, ...) {
     va_end(ap);
     return buf;
 }
+
+TCHAR *fmt_into_t(TCHAR *buf, const size_t size, const char *fmt, ...) {
+    char tmp[FMT_SIZE * 3]; /* 一个 BMP 汉字占 3 个 UTF-8 字节 */
+    const unsigned char *s = (const unsigned char *) tmp;
+    size_t n = 0;
+    va_list ap;
+
+    if (size == 0) return buf;
+    va_start(ap, fmt);
+    if (vsnprintf(tmp, sizeof tmp, fmt, ap) < 0) tmp[0] = '\0';
+    va_end(ap);
+
+    while (*s && n + 1 < size) {
+        unsigned c = *s++;
+        if (c >= 0x80) {
+            if ((c & 0xE0) == 0xC0 && (s[0] & 0xC0) == 0x80) {
+                c = (c & 0x1F) << 6 | (s[0] & 0x3F);
+                s += 1;
+            } else if ((c & 0xF0) == 0xE0 && (s[0] & 0xC0) == 0x80
+                       && (s[1] & 0xC0) == 0x80) {
+                c = (c & 0x0F) << 12 | (s[0] & 0x3F) << 6 | (s[1] & 0x3F);
+                s += 2;
+            } else {
+                /* 非法或超出 BMP */
+                c = '?';
+                while ((*s & 0xC0) == 0x80) s++;
+            }
+        }
+        buf[n++] = (TCHAR) c;
+    }
+    buf[n] = 0;
+    return buf;
+}

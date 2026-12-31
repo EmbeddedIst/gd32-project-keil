@@ -34,6 +34,7 @@ OF SUCH DAMAGE.
 
 #include "gd32h7xx_it.h"
 
+#include "bsp_sdio_sdcard.h"
 #include "key_api.h"
 #include "log.h"
 
@@ -155,6 +156,17 @@ void SysTick_Handler(void)
         ms = 0;
         key_scan();
     }
+}
+
+/*!
+    \brief      this function handles SDIO interrupt request
+    \param[in]  none
+    \param[out] none
+    \retval     none
+*/
+void SDIO0_IRQHandler(void)
+{
+    sd_interrupts_process();
 }
 
 /**

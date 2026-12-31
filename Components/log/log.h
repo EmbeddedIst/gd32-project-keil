@@ -4,6 +4,8 @@
 #include <stdarg.h>
 #include <stddef.h>
 
+#include "ff.h"
+
 #define LOG_LEVEL_NONE  0
 #define LOG_LEVEL_ERROR 1
 #define LOG_LEVEL_WARN  2
@@ -58,6 +60,9 @@ void log_write(char level, const char *tag, const char *fmt, ...);
 
 char *fmt_into(char *buf, size_t size, const char *fmt, ...);
 
+TCHAR *fmt_into_t(TCHAR *buf, size_t size, const char *fmt, ...);
+
 #define FMT(...) fmt_into((char[FMT_SIZE]){0}, FMT_SIZE, __VA_ARGS__)
+#define FF_FMT(...) fmt_into_t((TCHAR[FMT_SIZE]){0}, FMT_SIZE, __VA_ARGS__)
 
 #endif

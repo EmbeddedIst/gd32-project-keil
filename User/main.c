@@ -26,8 +26,10 @@
 #include "ff.h"
 #include "log.h"
 #include "bsp_gpio_key.h"
+#include "bsp_sdio_sdcard.h"
 #include "key_api.h"
 #include "fatfs_api.h"
+#include "util_api.h"
 
 /**
   * @brief  简单的延时函数
@@ -141,13 +143,19 @@ static void Test_Key(void) {
     }
 }
 
-/**[SPI_FLASH]*/
-static const TCHAR *flash_mount = "1:";
+/**
+ * ```c
+ * #define ATA_BOOT_PATH                           "0:"  //Map MMC/SD card BOOT PATH
+ * #define SPI_FLASH_BOOT_PATH                     "1:"  //Map SPI FLASH BOOT PATH
+ * #define INTERNAL_FLASH_BOOT_PATH                "2:"  //Map MCU INTERNAL BOOT PATH
+ * ```
+ */
+static const TCHAR *flash_mount = FF_T("0:");
 
 static void on_flash_key1(const uint8_t id, const key_event_t ev, const uint8_t clicks, const void *user) {
     //(void) id;
     //(void) user;
-    const TCHAR *path = "/";
+    const TCHAR *path = FF_T("/");
     if (ev == KEY_EV_PRESS) {
         /* 按下处理 */
         LOG_D("angcyo", FMT("按键[%d]按下", id));
@@ -179,7 +187,7 @@ static void on_flash_key1(const uint8_t id, const key_event_t ev, const uint8_t 
             LOG_D("angcyo", FMT("%s %s -> %s",
                       list.is_dir[i] ? "[DIR] " : "[FILE]",
                       list.paths[i],
-                      str_after(list.paths[i], ':')
+                      u16_str_after(list.paths[i], ':')
                   )
             );
         }
@@ -189,14 +197,14 @@ static void on_flash_key1(const uint8_t id, const key_event_t ev, const uint8_t 
 static void on_flash_key2(const uint8_t id, const key_event_t ev, const uint8_t clicks, const void *user) {
     //(void) id;
     //(void) user;
-    const TCHAR *path = FMT("/a/%d.txt", clicks+1);
+    const TCHAR *path = FF_FMT("/a/a中%d.txt", clicks+1);
     if (ev == KEY_EV_PRESS) {
         /* 按下处理 */
         //LOG_D("angcyo", FMT("按键[%d]按下", id));
         LOG_D("angcyo", FMT("创建文件"));
         //dir_create(flash_mount, "/a/b/c");
         //const result_t ret = file_create(flash_mount, "/a/b/b文👿.txt", NULL, 0);
-        dir_create(flash_mount, "/a");
+        dir_create(flash_mount, FF_T("/a"));
         //const result_t ret = file_create(flash_mount, FMT("/a/a文👿.%d.txt", clicks), NULL, 0);
         const result_t ret = file_create(flash_mount, path, NULL, 0);
         LOG_I("angcyo", ret.message);
@@ -219,9 +227,9 @@ static void on_flash_key2(const uint8_t id, const key_event_t ev, const uint8_t 
     } else if (ev == KEY_EV_CLICK) {
         /* 短按处理 */
         LOG_D("angcyo", FMT("写入文件"));
-        const TCHAR *path2 = FMT("/a/%d.txt", clicks);
-        const TCHAR *data = FMT("Hello Clicks 文👿 : %d", clicks);
-        const result_t ret = file_write(flash_mount, path2, data, strlen(data), true);
+        const TCHAR *path2 = FF_FMT("/a/a中%d.txt", clicks);
+        const TCHAR *data = FF_FMT("Hello Clicks 文👿 : %d", clicks);
+        const result_t ret = file_write(flash_mount, path2, data, u16_strlen(data), true);
         LOG_I("angcyo", ret.message);
     }
 }
@@ -233,9 +241,38 @@ static void on_flash_key2(const uint8_t id, const key_event_t ev, const uint8_t 
 static void Test_Flash(void) {
     app_init(true, true, true, true);
     LOG_D("angcyo", "Test_Flash");
-    uint32_t flashid = 0;
 
     LOG_D("angcyo", "****** 这是一个SPI FLASH 文件系统实验 ******");
+
+    /*初始化文件系统*/
+    const result_t ret = fatFs_init(flash_mount, true);
+    if (ret.success) {
+        LOG_D("angcyo", ret.message);
+    } else {
+        LOG_E("angcyo", ret.message);
+    }
+    __disable_irq();
+    key_register(pin_read, &k1, true, on_flash_key1, NULL);
+    key_register(pin_read, &k2, true, on_flash_key2, NULL);
+    __enable_irq();
+
+    // 主循环
+    while (1) {
+        key_dispatch(); // 回调在这里执行
+        //other_tasks();
+    }
+}
+
+/**
+ * @brief  测试SD
+ */
+static void Test_SD(void) {
+    app_init(true, true, true, true);
+    LOG_D("angcyo", "Test_SD");
+
+    LOG_D("angcyo", "欢迎使用野火教程——sdio sd卡测试实验（文件系统）!");
+
+    //card_info_get();
 
     /*初始化文件系统*/
     const result_t ret = fatFs_init(flash_mount, true);
@@ -265,5 +302,6 @@ static void Test_Flash(void) {
 int main(void) {
     //Test_Led();
     //Test_Key();
-    Test_Flash();
+    //Test_Flash();
+    Test_SD();
 }

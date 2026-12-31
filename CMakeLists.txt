@@ -25,14 +25,23 @@ add_library(gd32_code OBJECT ${SRCS}
         Components/log/log.h
         Components/app.h
         Components/key/bsp_gpio_key.h
-        Components/fatfs/FATFS/diskio.h
-        Components/fatfs/FATFS/ff.h
-        Components/fatfs/FATFS/ffconf.h
-        Components/fatfs/ospi/bsp_ospi.h
-        Components/fatfs/ospi/bsp_ospi_gd25q64.h
-        Components/fatfs/ospi/bsp_ospi_test.h
+        #Components/fatfs/FATFS/diskio.h
+        #Components/fatfs/FATFS/ff.h
+        #Components/fatfs/FATFS/ffconf.h
+        #Components/fatfs/ospi/bsp_ospi.h
+        #Components/fatfs/ospi/bsp_ospi_gd25q64.h
+        #Components/fatfs/ospi/bsp_ospi_test.h
         Components/fatfs_api.h
         Components/key_api.h
+        Components/fatfs/dwt/bsp_dwt_delay.h
+        Components/fatfs/ff14b/diskio.h
+        Components/fatfs/ff14b/ff.h
+        Components/fatfs/ff14b/ffconf.h
+        Components/fatfs/ff14b/integer.h
+        Components/fatfs/sdio/bsp_sdio.h
+        Components/fatfs/sdio/bsp_sdio_sdcard.h
+        Components/fatfs/sdio/bsp_sdio_test.h
+        Components/util_api.h
 )
 
 target_include_directories(gd32_code PRIVATE
@@ -52,6 +61,9 @@ target_include_directories(gd32_code PRIVATE
         Components/systick
         Components/usart
         Components/log
+        Components/fatfs/dwt
+        Components/fatfs/ff14b
+        Components/fatfs/sdio
 )
 
 # 按 Keil 工程的 Define 栏修改

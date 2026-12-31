@@ -340,7 +340,7 @@
               <MiscControls>-Wno-invalid-source-encoding</MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\Components;..\Components\led;..\Components\systick;..\Components\usart;..\Components\log;..\Components\fatfs\FATFS;..\Components\fatfs\ospi;..\Components\key;..\Components\fatfs</IncludePath>
+              <IncludePath>..\Firmware\CMSIS\GD\GD32H7xx\Include;..\Firmware\GD32H7xx_standard_peripheral\Include;..\User;..\Components;..\Components\led;..\Components\systick;..\Components\usart;..\Components\log;..\Components\fatfs\FATFS;..\Components\fatfs\ospi;..\Components\key;..\Components\fatfs;..\Components\fatfs\ff14b;..\Components\fatfs\sdio;..\Components\fatfs\dwt</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -734,50 +734,60 @@
               <FileType>1</FileType>
               <FilePath>..\Components\key_api.c</FilePath>
             </File>
+            <File>
+              <FileName>bsp_gpio_key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\key\bsp_gpio_key.c</FilePath>
+            </File>
+            <File>
+              <FileName>util_api.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\util_api.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
           <GroupName>fatfs</GroupName>
           <Files>
             <File>
+              <FileName>syscall.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\ff14b\option\syscall.c</FilePath>
+            </File>
+            <File>
+              <FileName>unicode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Components\fatfs\ff14b\option\unicode.c</FilePath>
+            </File>
+            <File>
               <FileName>diskio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\FATFS\diskio.c</FilePath>
+              <FilePath>..\Components\fatfs\ff14b\diskio.c</FilePath>
             </File>
             <File>
               <FileName>ff.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\FATFS\ff.c</FilePath>
+              <FilePath>..\Components\fatfs\ff14b\ff.c</FilePath>
             </File>
             <File>
-              <FileName>ffsystem.c</FileName>
+              <FileName>bsp_sdio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\FATFS\ffsystem.c</FilePath>
+              <FilePath>..\Components\fatfs\sdio\bsp_sdio.c</FilePath>
             </File>
             <File>
-              <FileName>ffunicode.c</FileName>
+              <FileName>bsp_sdio_sdcard.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\FATFS\ffunicode.c</FilePath>
+              <FilePath>..\Components\fatfs\sdio\bsp_sdio_sdcard.c</FilePath>
             </File>
             <File>
-              <FileName>bsp_ospi.c</FileName>
+              <FileName>bsp_sdio_test.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\ospi\bsp_ospi.c</FilePath>
+              <FilePath>..\Components\fatfs\sdio\bsp_sdio_test.c</FilePath>
             </File>
             <File>
-              <FileName>bsp_ospi_gd25q64.c</FileName>
+              <FileName>bsp_dwt_delay.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\ospi\bsp_ospi_gd25q64.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_ospi_test.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Components\fatfs\ospi\bsp_ospi_test.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_gpio_key.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Components\key\bsp_gpio_key.c</FilePath>
+              <FilePath>..\Components\fatfs\dwt\bsp_dwt_delay.c</FilePath>
             </File>
           </Files>
         </Group>

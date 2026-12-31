@@ -10,6 +10,7 @@
 #include "ff.h"
 #include "gd32h7xx_misc.h"
 #include "log.h"
+
 /*!
     \brief      开启CPU缓存
     \param[in]  none
@@ -17,11 +18,9 @@
     \retval     none
 */
 static void cache_enable(void) {
-    /* enable i-cache */
-    SCB_EnableICache();
-
-    /* enable d-cache */
-    SCB_EnableDCache();
+    /* 使能cpu高速缓存*/
+    SCB_EnableICache(); // 使能 I-Cache
+    SCB_EnableDCache(); // 使能 D-Cache
 }
 
 /**
@@ -33,12 +32,6 @@ static void cache_enable(void) {
 static void NVIC_PriorityGroupConfig(void) {
     nvic_priority_group_set(NVIC_PRIGROUP_PRE4_SUB0);
 }
-
-static FATFS fs_list[FF_VOLUMES]; /* 每个逻辑盘一个文件系统对象 */
-static BYTE work[FF_MAX_SS]; /* f_mkfs 工作区, 各盘共用 (不可并发调用) */
-static FIL file; /* 文件对象 (可能含扇区缓冲, 不放栈上) */
-static FILINFO file_info; /* 目录项信息 */
-static char full_path[256]; /* mount + path 拼接结果 */
 
 /** 整个工程只需执行一次的硬件配置 */
 static void system_init_once(void) {
@@ -91,7 +84,8 @@ extern result_t fatFs_init(const TCHAR *mount, const bool auto_format) {
     if (res_flash == FR_NO_FILESYSTEM && auto_format) {
         //LOG_D("angcyo", "》FLASH还没有文件系统，即将进行格式化...");
         /* 格式化 */
-        res_flash = f_mkfs(mount, 0, work, sizeof(work));
+        //res_flash = f_mkfs(mount, 0, work, sizeof(work));
+        res_flash = f_mkfs(mount, 0, 0);
 
         if (res_flash == FR_OK) {
             //LOG_D("angcyo", "》FLASH已成功格式化文件系统。");
@@ -142,7 +136,7 @@ extern result_t fatFs_unmount(const TCHAR *mount) {
  * path 开头的 '/' 可有可无; "" 或 "/" 表示根目录
  */
 static bool make_path(char *out, const size_t size, const TCHAR *mount, const TCHAR *path) {
-    if (parse_volume(mount) < 0 || path == NULL || strchr(path, ':') != NULL) {
+    if (parse_volume(mount) < 0 || path == NULL || u16_strchr(path, ':') != NULL) {
         return false;
     }
     while (*path == '/') {
@@ -482,7 +476,7 @@ extern result_t fatFs_get_space(const TCHAR *mount, uint64_t *total_bytes, uint6
  * - [file_read]
  * - [file_read_frames]
  */
-extern result_t file_read(const TCHAR *mount, const TCHAR *path, const FSIZE_t offset, void *buf, const UINT size,
+extern result_t file_read(const TCHAR *mount, const TCHAR *path, const UINT offset, void *buf, const UINT size,
                           UINT *read_len) {
     if (buf == NULL || read_len == NULL) {
         return Result_Err("参数无效");
@@ -563,7 +557,7 @@ extern result_t file_read_frames(const TCHAR *mount, const TCHAR *path, void *fr
     }
 
     bool aborted = false;
-    FSIZE_t offset = 0;
+    UINT offset = 0;
     UINT len = 0;
     do {
         res = f_read(&file, frame, frame_size, &len);
@@ -615,7 +609,7 @@ extern result_t file_write_frames(const TCHAR *mount, const TCHAR *path, void *f
     }
 
     bool aborted = false;
-    FSIZE_t offset = 0; /* 本次调用已写入的字节数 */
+    UINT offset = 0; /* 本次调用已写入的字节数 */
     while (res == FR_OK) {
         const int len = cb(frame, frame_size, offset, ctx);
         if (len == 0) {

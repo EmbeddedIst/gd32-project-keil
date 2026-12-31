@@ -5,7 +5,45 @@
 #ifndef FATFS_API_H
 #define FATFS_API_H
 
+#include <stdint.h>
+
 #include "ff.h"
+#include "util_api.h"
+
+/* Number of volumes (logical drives) to be used. (1-10) */
+#define FF_VOLUMES      2
+#ifndef FF_VOLUMES
+#endif
+
+/* This set of options configures the range of sector size to be supported. (512,
+/  1024, 2048 or 4096) Always set both 512 for most systems, generic memory card and
+/  harddisk, but a larger value may be required for on-board flash memory and some
+/  type of optical media. When FF_MAX_SS is larger than FF_MIN_SS, FatFs is configured
+/  for variable sector size mode and disk_ioctl() function needs to implement
+/  GET_SECTOR_SIZE command. */
+#ifndef FF_MIN_SS
+#define FF_MIN_SS       512
+#endif
+#ifndef FF_MAX_SS
+#define FF_MAX_SS       4096
+#endif
+
+#define FA_OPEN_APPEND      0x30
+
+#if _LFN_UNICODE
+#define FF_T_(x)  u##x          /* "abc" -> u"abc" */
+#else
+#define FF_T_(x)  x
+#endif
+#define FF_T(x)   FF_T_(x)      /* 多一层，让参数里的宏先展开 */
+
+//--
+
+static FATFS fs_list[FF_VOLUMES]; /* 每个逻辑盘一个文件系统对象 */
+static BYTE work[FF_MAX_SS]; /* f_mkfs 工作区, 各盘共用 (不可并发调用) */
+static FIL file; /* 文件对象 (可能含扇区缓冲, 不放栈上) */
+static FILINFO file_info; /* 目录项信息 */
+static char full_path[256]; /* mount + path 拼接结果 */
 
 #ifndef PATH_ITEM_MAX
 #define PATH_ITEM_MAX            32  /* 最多返回路径数 */
@@ -16,7 +54,7 @@
 #endif
 
 typedef struct {
-    char paths[PATH_ITEM_MAX][PATH_MAX]; // 按实际需要调整 // 约 8KB，不要放在栈上
+    TCHAR paths[PATH_ITEM_MAX][PATH_MAX]; // 按实际需要调整 // 约 8KB，不要放在栈上
     bool is_dir[PATH_ITEM_MAX]; // is_dir[i] 对应 paths[i]
     int count;
     int total; // total > count 说明数组装不下
@@ -136,7 +174,7 @@ extern result_t fatFs_get_space(const TCHAR *mount, uint64_t *total_bytes, uint6
  * @param size     最多读取字节数
  * @param read_len 实际读取字节数; 不会自动补 '\0'
  */
-extern result_t file_read(const TCHAR *mount, const TCHAR *path, FSIZE_t offset,
+extern result_t file_read(const TCHAR *mount, const TCHAR *path, UINT offset,
                           void *buf, UINT size, UINT *read_len);
 
 /**
@@ -157,7 +195,7 @@ extern result_t file_write(const TCHAR *mount, const TCHAR *path, const void *da
  * @param ctx    调用方数据
  * @return true 继续, false 中止
  */
-typedef bool (*file_read_frame_cb_t)(const void *data, UINT len, FSIZE_t offset, void *ctx);
+typedef bool (*file_read_frame_cb_t)(const void *data, UINT len, UINT offset, void *ctx);
 
 /**
  * 需要一帧数据时回调, 往 buf 里填数据
@@ -167,7 +205,7 @@ typedef bool (*file_read_frame_cb_t)(const void *data, UINT len, FSIZE_t offset,
  * @param ctx    调用方数据, 自定义的数据
  * @return 填入的字节数; 0 表示结束; 负数表示中止
  */
-typedef int (*file_write_frame_cb_t)(void *buf, UINT size, FSIZE_t offset, void *ctx);
+typedef int (*file_write_frame_cb_t)(void *buf, UINT size, UINT offset, void *ctx);
 
 /** 分帧读取整个文件。回调中不要调用本模块的其他接口
  * @param mount    盘符, 例如 "1:"
