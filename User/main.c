@@ -18,6 +18,7 @@
 
 #include "gd32h7xx.h"
 #include <stdio.h>
+#include <string.h>
 
 #include "bsp_gpio_led.h"
 
@@ -134,17 +135,97 @@ static void Test_Key(void) {
 
     // 主循环
     while (1) {
-        // 定时器中断，每 5ms
         //key_scan();
         key_dispatch(); // 回调在这里执行
         //other_tasks();
     }
 }
 
-static FIL fnew; /* 文件对象 */
-static UINT fnum; /* 文件成功读写数量 */
+/**[SPI_FLASH]*/
+static const TCHAR *flash_mount = "1:";
 
-static BYTE WriteBuffer[] = "欢迎使用野火STM32开发板 今天是个好日子，新建文件系统测试文件\r\n"; /* 写缓冲区*/
+static void on_flash_key1(const uint8_t id, const key_event_t ev, const uint8_t clicks, const void *user) {
+    //(void) id;
+    //(void) user;
+    const TCHAR *path = "/";
+    if (ev == KEY_EV_PRESS) {
+        /* 按下处理 */
+        LOG_D("angcyo", FMT("按键[%d]按下", id));
+    } else if (ev == KEY_EV_RELEASE) {
+        /* 抬起处理 */
+        //LOG_D("angcyo", FMT("按键[%d]抬起", id));
+        uint64_t total, used;
+        fatFs_get_space(flash_mount, &total, &used); // 实际使用时先判断返回的 result_t
+
+        LOG_I("angcyo", FMT("总 %lu KB, 已用 %lu KB, 剩余 %lu KB",
+                  (unsigned long) (total / 1024),
+                  (unsigned long) (used / 1024),
+                  (unsigned long) ((total - used) / 1024)));
+    } else if (ev == KEY_EV_LONG) {
+        /* 长按处理 */
+        //LOG_D("angcyo", FMT("按键[%d]长按", id));
+        LOG_D("angcyo", FMT("清空文件夹"));
+        const result_t ret = dir_delete(flash_mount, path);
+        LOG_I("angcyo", ret.message);
+    } else if (ev == KEY_EV_CLICK) {
+        /* 短按处理 */
+        LOG_D("angcyo", FMT("文件列表"));
+        static path_list_t list;
+        //const result_t ret = file_list(flash_mount, "/a", &list);
+        const result_t ret = file_list(flash_mount, path, true, &list);
+        LOG_I("angcyo", ret.message);
+        //遍历列表
+        for (int i = 0; i < list.count; i++) {
+            LOG_D("angcyo", FMT("%s %s -> %s",
+                      list.is_dir[i] ? "[DIR] " : "[FILE]",
+                      list.paths[i],
+                      str_after(list.paths[i], ':')
+                  )
+            );
+        }
+    }
+}
+
+static void on_flash_key2(const uint8_t id, const key_event_t ev, const uint8_t clicks, const void *user) {
+    //(void) id;
+    //(void) user;
+    const TCHAR *path = FMT("/a/%d.txt", clicks+1);
+    if (ev == KEY_EV_PRESS) {
+        /* 按下处理 */
+        //LOG_D("angcyo", FMT("按键[%d]按下", id));
+        LOG_D("angcyo", FMT("创建文件"));
+        //dir_create(flash_mount, "/a/b/c");
+        //const result_t ret = file_create(flash_mount, "/a/b/b文👿.txt", NULL, 0);
+        dir_create(flash_mount, "/a");
+        //const result_t ret = file_create(flash_mount, FMT("/a/a文👿.%d.txt", clicks), NULL, 0);
+        const result_t ret = file_create(flash_mount, path, NULL, 0);
+        LOG_I("angcyo", ret.message);
+    } else if (ev == KEY_EV_RELEASE) {
+        /* 抬起处理 */
+        //LOG_D("angcyo", FMT("按键[%d]抬起", id));
+        LOG_D("angcyo", FMT("读取文件"));
+        static BYTE buf[1024];
+        UINT len = 0;
+        const result_t ret = file_read(flash_mount, path, 0, buf, sizeof(buf) - 1, &len);
+        // 按您 result_t 的方式检查 r；读取失败时不要使用 buf
+        buf[len] = '\0'; // file_read 不会自动补
+        LOG_I("angcyo", FMT("%s 读到 %u 字节↓\r\n%s", ret.message, len, buf));
+    } else if (ev == KEY_EV_LONG) {
+        /* 长按处理 */
+        //LOG_D("angcyo", FMT("按键[%d]长按", id));
+        LOG_D("angcyo", FMT("删除文件"));
+        const result_t ret = file_delete(flash_mount, path);
+        LOG_I("angcyo", ret.message);
+    } else if (ev == KEY_EV_CLICK) {
+        /* 短按处理 */
+        LOG_D("angcyo", FMT("写入文件"));
+        const TCHAR *path2 = FMT("/a/%d.txt", clicks);
+        const TCHAR *data = FMT("Hello Clicks 文👿 : %d", clicks);
+        const result_t ret = file_write(flash_mount, path2, data, strlen(data), true);
+        LOG_I("angcyo", ret.message);
+    }
+}
+
 
 /**
  * @brief  测试Flash
@@ -157,13 +238,22 @@ static void Test_Flash(void) {
     LOG_D("angcyo", "****** 这是一个SPI FLASH 文件系统实验 ******");
 
     /*初始化文件系统*/
-    const result_t ret = fatFs_init("1:", true);
+    const result_t ret = fatFs_init(flash_mount, true);
     if (ret.success) {
         LOG_D("angcyo", ret.message);
     } else {
         LOG_E("angcyo", ret.message);
     }
-    while (1);
+    __disable_irq();
+    key_register(pin_read, &k1, true, on_flash_key1, NULL);
+    key_register(pin_read, &k2, true, on_flash_key2, NULL);
+    __enable_irq();
+
+    // 主循环
+    while (1) {
+        key_dispatch(); // 回调在这里执行
+        //other_tasks();
+    }
 }
 
 //MARK: - main

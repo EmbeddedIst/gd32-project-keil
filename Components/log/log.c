@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 #ifndef LOG_BUF_SIZE
-#define LOG_BUF_SIZE 128
+#define LOG_BUF_SIZE 1024
 #endif
 
 static log_output_fn s_output;

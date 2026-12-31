@@ -53,7 +53,7 @@ void log_write(char level, const char *tag, const char *fmt, ...);
 
 #ifndef FMT_SIZE
 /*定义一个宏, 快速返回格式化后的字符串*/
-#define FMT_SIZE 64
+#define FMT_SIZE 256
 #endif
 
 char *fmt_into(char *buf, size_t size, const char *fmt, ...);

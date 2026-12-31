@@ -35,6 +35,7 @@ OF SUCH DAMAGE.
 #include "gd32h7xx_it.h"
 
 #include "key_api.h"
+#include "log.h"
 
 /*!
     \brief      this function handles NMI exception
@@ -59,6 +60,7 @@ void HardFault_Handler(void)
 {
     /* if Hard Fault exception occurs, go to infinite loop */
     while(1) {
+        LOG_E("angcyo", "HardFault_Handler");
     }
 }
 

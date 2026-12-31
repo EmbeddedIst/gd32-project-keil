@@ -23,3 +23,13 @@ void SysTick_Handler(void)
     }
 }
 ```
+
+## 派发按键回调
+
+```c
+// 主循环
+while (1) {
+    key_dispatch(); // 回调在这里执行
+    //other_tasks();
+}
+```

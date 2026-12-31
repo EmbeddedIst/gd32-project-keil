@@ -2,6 +2,7 @@
 
 #include <stdbool.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "bsp_gpio_key.h"
 #include "bsp_gpio_led.h"
@@ -54,4 +55,37 @@ extern void app_init(const bool init_led, const bool init_key, const bool init_u
         /* 初始化定时器 */
         SysTick_Config(SystemCoreClock / 1000U);
     }
+}
+
+/** 取 ch 前面的部分。找不到 ch 或缓冲区不够时返回 false
+ * ```c
+ * char head[16];
+ * str_before("1:/log/a.txt", ':', head, sizeof(head));   // "1"
+ * ```
+ */
+extern bool str_before(const char *src, const char ch, char *out, const size_t out_size) {
+    if (src == NULL || out == NULL || out_size == 0 || ch == '\0') {
+        return false;
+    }
+    out[0] = '\0';
+    const char *p = strchr(src, ch);
+    if (p == NULL || (size_t) (p - src) >= out_size) {
+        return false;
+    }
+    memcpy(out, src, (size_t) (p - src));
+    out[p - src] = '\0';
+    return true;
+}
+
+/** 取 ch 后面的部分。返回指向原串内部的指针, 找不到返回 NULL
+ * ```c
+ * const char *tail = str_after("1:/log/a.txt", ':');     // "/log/a.txt"
+ * ```
+ */
+extern const char *str_after(const char *src, const char ch) {
+    if (src == NULL || ch == '\0') {
+        return NULL;
+    }
+    const char *p = strchr(src, ch);
+    return p ? p + 1 : NULL;
 }
