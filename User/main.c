@@ -106,7 +106,7 @@ static void Test_Flash(void) {
     LOG_D("angcyo", "****** 这是一个SPI FLASH 文件系统实验 ******");
 
     /*初始化文件系统*/
-    const Result_t ret = FatFs_Init();
+    const result_t ret = fatFs_init();
     if (ret.success) {
         LOG_D("angcyo", ret.message);
     } else {

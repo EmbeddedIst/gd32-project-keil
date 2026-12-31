@@ -6,6 +6,6 @@
 #define FATFS_API_H
 
 /** 初始化FatFs文件系统*/
-extern Result_t FatFs_Init();
+extern result_t fatFs_init();
 
 #endif //FATFS_API_H

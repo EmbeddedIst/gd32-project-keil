@@ -17,8 +17,8 @@ static void log_output(const char *data, const size_t len) {
     printf("%.*s", (int) len, data); /* data 没有 '\0' 结尾保证，必须限定长度 */
 }
 
-Result_t make_result(const bool success, const char *fmt, ...) {
-    Result_t ret = {.success = success};
+result_t make_result(const bool success, const char *fmt, ...) {
+    result_t ret = {.success = success};
     va_list ap;
 
     va_start(ap, fmt);

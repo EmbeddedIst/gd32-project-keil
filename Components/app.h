@@ -26,9 +26,9 @@ void app_init(bool init_led, bool init_key, bool init_usart, int32_t init_ticks)
 typedef struct {
     bool success;
     char message[256];
-} Result_t;
+} result_t;
 
-Result_t make_result(bool success, const char *fmt, ...)
+result_t make_result(bool success, const char *fmt, ...)
 __attribute__((format(printf, 2, 3)));
 
 #define Result_OK(...)  make_result(true,  __VA_ARGS__)
